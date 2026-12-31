@@ -31,7 +31,7 @@ jobs:
           npx cap add android
           npx cap copy android
 
-      - name: Force Custom Launcher Icon
+      - name: Force and Verify Custom Launcher Icon
         run: |
           RES="android/app/src/main/res"
           MANIFEST="android/app/src/main/AndroidManifest.xml"
@@ -39,16 +39,29 @@ jobs:
           rm -rf "$RES"/mipmap-anydpi*
           find "$RES" -name 'ic_launcher*.xml' -delete
 
+          SRC_HASH=$(sha256sum icon.png | awk '{print $1}')
+          COUNT=0
+
           for dir in "$RES"/mipmap-*; do
             [ -d "$dir" ] || continue
             rm -f "$dir"/ic_launcher*.webp "$dir"/ic_launcher*.png
             cp -f icon.png "$dir/ic_launcher.png"
             cp -f icon.png "$dir/ic_launcher_round.png"
             cp -f icon.png "$dir/ic_launcher_foreground.png"
+
+            for f in "$dir/ic_launcher.png" "$dir/ic_launcher_round.png" "$dir/ic_launcher_foreground.png"; do
+              DST_HASH=$(sha256sum "$f" | awk '{print $1}')
+              if [ "$SRC_HASH" != "$DST_HASH" ]; then
+                echo "ERROR: Icon mismatch in $f"
+                exit 1
+              fi
+              COUNT=$((COUNT + 1))
+            done
           done
 
+          test "$COUNT" -gt 0
           sed -i 's|@mipmap/ic_launcher_round|@mipmap/ic_launcher|g' "$MANIFEST"
-          ls -la "$RES"/mipmap-* | head -n 40
+          echo "Verified $COUNT launcher icon files match icon.png"
 
       - name: Build Debug APK
         run: |
