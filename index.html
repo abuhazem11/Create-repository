@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي 200 علم — تطبيق أبو حازم</title>
+  <meta name="description" content="تحدي 200 علم — تطبيق أبو حازم، منشأ من قبل عبد الحميد السلوم." />
+  <style>
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    body{margin:0;background:#0b1120;color:#f8fafc;padding-bottom:84px;min-height:100vh}
+    #splashScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#070c18,#0b1120 55%,#111827);text-align:center}
+    .splash-box{max-width:410px;width:100%;background:#111827;border:1px solid #334155;border-radius:22px;padding:26px 20px}
+    .splash-badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#1e293b;color:#38bdf8;font-size:12px;font-weight:700;margin-bottom:12px}
+    .splash-title{margin:0 0 10px;font-size:24px}
+    .splash-creator{margin:0 0 18px;padding:12px;border-radius:12px;background:#0f172a;border:1px solid #263349;font-size:15px;line-height:1.6}
+    #startAppBtn{width:100%;border:0;border-radius:13px;padding:14px;font-size:17px;font-weight:800;color:#fff;background:#2563eb;cursor:pointer}
+    main{max-width:520px;margin:0 auto;padding:14px}
+    .page{display:none}
+    .page.active{display:block}
+    .card{background:#111827;border:1px solid #263349;border-radius:18px;padding:16px;margin-bottom:12px}
+    h1,h2{margin:0 0 6px}
+    .muted{color:#94a3b8;font-size:14px;line-height:1.6;margin:0}
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+    .stat-card{background:#0f172a;border:1px solid #263349;border-radius:14px;padding:14px;text-align:center}
+    .stat-card span{display:block;color:#94a3b8;font-size:13px;margin-bottom:6px}
+    .stat-card b{color:#38bdf8;font-size:22px}
+    button,select{border:0;border-radius:12px;padding:12px 14px;font-size:15px;color:#f8fafc;background:#1e293b;cursor:pointer}
+    .primary{background:#2563eb;font-weight:700;width:100%}
+    .ok{background:#16a34a!important}
+    .bad{background:#dc2626!important;font-weight:700}
+    .game-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:12px}
+    .timer-pill{background:#1e293b;padding:6px 12px;border-radius:999px}
+    .flag-box{background:#0f172a;border:1px solid #263349;border-radius:14px;padding:16px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+    .flag-box img{width:220px;max-width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid #334155}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+    .option-btn{min-height:54px;font-weight:700}
+    .shield-card{background:#0f172a;border:1px solid #263349;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;opacity:.75}
+    .shield-card.unlocked{opacity:1;border-color:#f59e0b}
+    .shield-icon{width:50px;height:50px;border-radius:12px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+    .shield-tag{background:#1e293b;padding:6px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
+    .setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(148,163,184,.15)}
+    .about-card{background:#0f172a;border:1px solid #263349;border-radius:14px;padding:14px;margin-top:14px}
+    .err-item{background:#0f172a;border:1px solid #263349;border-radius:12px;padding:12px;display:flex;justify-content:space-between;margin-bottom:8px}
+    #errBox{color:#fca5a5;font-size:12px;white-space:pre-wrap;margin-bottom:8px;display:none}
+    nav.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;border-top:1px solid #263349;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;gap:4px;z-index:50}
+    nav.bottom-nav button{background:transparent;color:#94a3b8;font-size:12px;padding:10px 2px;border-radius:10px}
+    nav.bottom-nav button.active{background:#1e293b;color:#fff;font-weight:700}
+  </style>
+</head>
+<body>
+  <div id="splashScreen">
+    <div class="splash-box">
+      <div class="splash-badge">تحدي 200 علم — تطبيق أبو حازم</div>
+      <h1 class="splash-title">مرحباً بك</h1>
+      <p class="splash-creator">التطبيق منشأ من قبل عبد الحميد السلوم</p>
+      <button id="startAppBtn" type="button" onclick="enterApp()">ستارت</button>
+    </div>
+  </div>
+
+  <main>
+    <div id="errBox"></div>
+
+    <section id="page-home" class="page active">
+      <div class="card">
+        <h1>تحدي 200 علم</h1>
+        <p class="muted">نسخة كاملة مع صور الأعلام والدروع.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><span>أعلام معروفة</span><b id="knownStat">0 / 200</b></div>
+          <div class="stat-card"><span>الدروع المفتوحة</span><b id="shieldsStat">0 / 5</b></div>
+          <div class="stat-card"><span>أفضل نتيجة</span><b id="bestStat">0</b></div>
+          <div class="stat-card"><span>الأخطاء المسجلة</span><b id="errorsStat">0</b></div>
+        </div>
+        <button class="primary" type="button" onclick="startGame()">ابدأ اللعب</button>
+      </div>
+    </section>
+
+    <section id="page-play" class="page">
+      <div class="card">
+        <div class="game-top">
+          <span id="qCounter">السؤال 1 / 200 | نقاط: 0</span>
+          <span class="timer-pill" id="timerLabel">10s</span>
+        </div>
+        <div class="flag-box" id="flagBox"></div>
+        <div class="options" id="optionsBox"></div>
+        <p class="muted" id="playMsg">اختر اسم الدولة الصحيح.</p>
+      </div>
+    </section>
+
+    <section id="page-shields" class="page">
+      <div class="card">
+        <h2>الدروع</h2>
+        <div id="shieldsList"></div>
+      </div>
+    </section>
+
+    <section id="page-errors" class="page">
+      <div class="card">
+        <h2>سجل الأخطاء</h2>
+        <div id="errorsList"></div>
+        <button type="button" onclick="clearErrors()">مسح سجل الأخطاء</button>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div class="card">
+        <h2>الإعدادات</h2>
+        <div class="setting-row">
+          <span>تحميل صور الأعلام من الإنترنت</span>
+          <button id="toggleImagesBtn" type="button" onclick="toggleImages()">تشغيل</button>
+        </div>
+        <div class="setting-row">
+          <span>مدة العدّاد (ثوانٍ)</span>
+          <select id="durationSelect" onchange="changeDuration(this.value)">
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <button class="bad" type="button" onclick="resetAll()">تصفير كامل</button>
+
+        <div class="about-card">
+          <b>نبذة عن التطبيق</b>
+          <p class="muted">
+            تحدي 200 علم — تطبيق أبو حازم، منشأ من قبل عبد الحميد السلوم. لعبة تعليمية لاختبار معرفة الأعلام مع سجل أخطاء، إعدادات تحميل الصور، ونظام دروع متدرج.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" data-page="home" type="button" onclick="openPage('home')">الرئيسية</button>
+    <button data-page="play" type="button" onclick="openPage('play')">اللعب</button>
+    <button data-page="shields" type="button" onclick="openPage('shields')">الدروع</button>
+    <button data-page="errors" type="button" onclick="openPage('errors')">الأخطاء</button>
+    <button data-page="settings" type="button" onclick="openPage('settings')">الإعدادات</button>
+  </nav>
+
+  <script>
+    window.onerror = function(msg, src, line) {
+      var box = document.getElementById("errBox");
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "خطأ: " + msg + " (سطر " + line + ")";
+      }
+    };
+
+    var FLAGS = [
+      ["eg","مصر"],["sa","السعودية"],["sy","سوريا"],["iq","العراق"],["jo","الأردن"],["lb","لبنان"],["ps","فلسطين"],["ae","الإمارات"],
+      ["kw","الكويت"],["qa","قطر"],["bh","البحرين"],["om","عُمان"],["ye","اليمن"],["dz","الجزائر"],["ma","المغرب"],["tn","تونس"],
+      ["ly","ليبيا"],["sd","السودان"],["mr","موريتانيا"],["so","الصومال"],["dj","جيبوتي"],["km","جزر القمر"],["tr","تركيا"],["ir","إيران"],
+      ["fr","فرنسا"],["de","ألمانيا"],["it","إيطاليا"],["es","إسبانيا"],["pt","البرتغال"],["gb","المملكة المتحدة"],["us","الولايات المتحدة"],["ca","كندا"],
+      ["br","البرازيل"],["ar","الأرجنتين"],["mx","المكسيك"],["jp","اليابان"],["cn","الصين"],["kr","كوريا الجنوبية"],["in","الهند"],["ru","روسيا"],
+      ["ua","أوكرانيا"],["se","السويد"],["no","النرويج"],["fi","فنلندا"],["dk","الدنمارك"],["nl","هولندا"],["be","بلجيكا"],["ch","سويسرا"],
+      ["at","النمسا"],["pl","بولندا"],["gr","اليونان"],["ro","رومانيا"],["hu","المجر"],["cz","التشيك"],["ie","أيرلندا"],["au","أستراليا"],
+      ["nz","نيوزيلندا"],["za","جنوب أفريقيا"],["ng","نيجيريا"],["ke","كينيا"],["et","إثيوبيا"],["gh","غانا"],["sn","السنغال"],["cm","الكاميرون"],
+      ["co","كولومبيا"],["pe","بيرو"],["cl","تشيلي"],["ve","فنزويلا"],["cu","كوبا"],["jm","جامايكا"],["id","إندونيسيا"],["my","ماليزيا"],
+      ["th","تايلاند"],["vn","فيتنام"],["ph","الفلبين"],["pk","باكستان"],["bd","بنغلاديش"],["af","أفغانستان"],["kz","كازاخستان"],["uz","أوزبكستان"],
+      ["az","أذربيجان"],["ge","جورجيا"],["am","أرمينيا"],["cy","قبرص"],["mt","مالطا"],["is","آيسلندا"],["lu","لوكسمبورغ"],["mc","موناكو"],
+      ["ad","أندورا"],["sm","سان مارينو"],["va","الفاتيكان"],["hr","كرواتيا"],["rs","صربيا"],["ba","البوسنة والهرسك"],["me","الجبل الأسود"],["mk","مقدونيا الشمالية"],
+      ["al","ألبانيا"],["bg","بلغاريا"],["sk","سلوفاكيا"],["si","سلوفينيا"],["ee","إستونيا"],["lv","لاتفيا"],["lt","ليتوانيا"],["by","بيلاروسيا"],
+      ["md","مولدوفا"],["np","نيبال"],["bt","بوتان"],["lk","سريلانكا"],["mv","المالديف"],["mm","ميانمار"],["kh","كمبوديا"],["la","لاوس"],
+      ["mn","منغوليا"],["tw","تايوان"],["sg","سنغافورة"],["bn","بروناي"],["tl","تيمور الشرقية"],["fj","فيجي"],["pg","بابوا غينيا الجديدة"],["ws","ساموا"],
+      ["to","تونغا"],["vu","فانواتو"],["sb","جزر سليمان"],["ki","كيريباتي"],["tv","توفالو"],["nr","ناورو"],["pw","بالاو"],["mh","جزر مارشال"],
+      ["fm","ميكرونيزيا"],["uy","أوروغواي"],["py","باراغواي"],["bo","بوليفيا"],["ec","الإكوادور"],["gy","غيانا"],["sr","سورينام"],["pa","بنما"],
+      ["cr","كوستاريكا"],["ni","نيكاراغوا"],["hn","هندوراس"],["sv","السلفادور"],["gt","غواتيمالا"],["bz","بليز"],["bs","الباهاما"],["bb","باربادوس"],
+      ["tt","ترينيداد وتوباغو"],["gd","غرينادا"],["lc","سانت لوسيا"],["vc","سانت فنسنت والغرينادين"],["ag","أنتيغوا وباربودا"],["dm","دومينيكا"],["kn","سانت كيتس ونيفيس"],["ht","هايتي"],
+      ["do","جمهورية الدومينيكان"],["ci","ساحل العاج"],["bf","بوركينا فاسو"],["ml","مالي"],["ne","النيجر"],["td","تشاد"],["gn","غينيا"],["gw","غينيا بيساو"],
+      ["sl","سيراليون"],["lr","ليبيريا"],["tg","توغو"],["bj","بنين"],["ga","الغابون"],["cg","الكونغو"],["cd","الكونغو الديمقراطية"],["cf","أفريقيا الوسطى"],
+      ["gq","غينيا الاستوائية"],["ao","أنغولا"],["zm","زامبيا"],["zw","زيمبابوي"],["mw","مالاوي"],["mz","موزمبيق"],["bw","بوتسوانا"],["na","ناميبيا"],
+      ["sz","إسواتيني"],["ls","ليسوتو"],["mg","مدغشقر"],["mu","موريشيوس"],["sc","سيشل"],["rw","رواندا"],["bi","بوروندي"],["ug","أوغندا"],
+      ["tz","تنزانيا"],["er","إريتريا"],["ss","جنوب السودان"],["xk","كوسوفو"],["hk","هونغ كونغ"],["mo","ماكاو"],["pr","بورتوريكو"],["gl","غرينلاند"]
+    ];
+
+    var SHIELDS = [
+      {name:"الدرع البرونزي",need:25,icon:"🛡️"},
+      {name:"الدرع الفضي",need:70,icon:"🥈"},
+      {name:"الدرع الذهبي",need:130,icon:"⭐"},
+      {name:"الدرع البلاتيني",need:150,icon:"💠"},
+      {name:"الدرع الألماسي",need:200,icon:"💎"}
+    ];
+
+    var state = {
+      known: [],
+      errors: [],
+      best: 0,
+      loadImages: true,
+      duration: 10,
+      qIndex: 0,
+      score: 0,
+      current: null,
+      timer: 10,
+      interval: null,
+      locked: false
+    };
+
+    function $(id){return document.getElementById(id);}
+
+    function enterApp() {
+      var sp = $("splashScreen");
+      if (sp) sp.style.display = "none";
+      renderHome();
+    }
+
+    function openPage(name) {
+      var btns = document.querySelectorAll("nav.bottom-nav button");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].className = btns[i].getAttribute("data-page") === name ? "active" : "";
+      }
+      var pages = document.querySelectorAll(".page");
+      for (var j = 0; j < pages.length; j++) {
+        pages[j].className = pages[j].id === "page-" + name ? "page active" : "page";
+      }
+      if (name === "play" && !state.current) nextQuestion();
+      if (name === "shields") renderShields();
+      if (name === "errors") renderErrors();
+      renderHome();
+    }
+
+    function renderHome() {
+      var unlocked = 0;
+      for (var i = 0; i < SHIELDS.length; i++) {
+        if (state.known.length >= SHIELDS[i].need) unlocked++;
+      }
+      $("knownStat").textContent = state.known.length + " / 200";
+      $("shieldsStat").textContent = unlocked + " / 5";
+      $("bestStat").textContent = state.best;
+      $("errorsStat").textContent = state.errors.length;
+      $("toggleImagesBtn").textContent = state.loadImages ? "تشغيل" : "إيقاف";
+      $("durationSelect").value = String(state.duration);
+    }
+
+    function renderShields() {
+      var html = "";
+      for (var i = 0; i < SHIELDS.length; i++) {
+        var s = SHIELDS[i];
+        var ok = state.known.length >= s.need;
+        var rem = Math.max(0, s.need - state.known.length);
+        html += '<div class="shield-card ' + (ok ? "unlocked" : "") + '">' +
+          '<div class="shield-icon">' + s.icon + '</div>' +
+          '<div style="flex:1"><b>' + s.name + '</b><div class="muted">يُمنح عند ' + s.need + ' علم</div></div>' +
+          '<span class="shield-tag">' + (ok ? "مفتوح" : "متبقي " + rem) + '</span></div>';
+      }
+      $("shieldsList").innerHTML = html;
+    }
+
+    function renderErrors() {
+      if (!state.errors.length) {
+        $("errorsList").innerHTML = '<p class="muted">لا توجد أخطاء مسجلة.</p>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < state.errors.length; i++) {
+        var code = state.errors[i];
+        var name = code;
+        for (var j = 0; j < FLAGS.length; j++) {
+          if (FLAGS[j][0] === code) { name = FLAGS[j][1]; break; }
+        }
+        html += '<div class="err-item"><b>' + name + '</b><span class="muted">' + code.toUpperCase() + '</span></div>';
+      }
+      $("errorsList").innerHTML = html;
+    }
+
+    function stopTimer() {
+      if (state.interval) { clearInterval(state.interval); state.interval = null; }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timer = state.duration;
+      $("timerLabel").textContent = state.timer + "s";
+      state.interval = setInterval(function() {
+        state.timer--;
+        $("timerLabel").textContent = state.timer + "s";
+        if (state.timer <= 0) {
+          stopTimer();
+          state.locked = true;
+          if (state.current && state.errors.indexOf(state.current[0]) < 0) state.errors.push(state.current[0]);
+          $("playMsg").textContent = "انتهى الوقت! الإجابة: " + state.current[1];
+          renderHome();
+          setTimeout(nextQuestion, 900);
+        }
+      }, 1000);
+    }
+
+    function startGame() {
+      openPage("play");
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      state.locked = false;
+      state.qIndex = (state.qIndex % 200) + 1;
+      var item = FLAGS[Math.floor(Math.random() * FLAGS.length)];
+      state.current = item;
+
+      $("qCounter").textContent = "السؤال " + state.qIndex + " / 200 | نقاط: " + state.score;
+      $("flagBox").innerHTML = state.loadImages
+        ? '<img src="https://flagcdn.com/w320/' + item[0] + '.png" alt="' + item[1] + '"><div class="muted">' + item[0].toUpperCase() + '</div>'
+        : '<div style="font-size:28px;font-weight:800">' + item[0].toUpperCase() + '</div>';
+
+      var pool = FLAGS.filter(function(f){return f[0] !== item[0];}).sort(function(){return Math.random()-.5;}).slice(0,3);
+      var choices = [item].concat(pool).sort(function(){return Math.random()-.5;});
+
+      var opts = $("optionsBox");
+      opts.innerHTML = "";
+      for (var i = 0; i < choices.length; i++) {
+        (function(ch) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = ch[1];
+          btn.onclick = function() {
+            if (state.locked) return;
+            state.locked = true;
+            stopTimer();
+            if (ch[0] === item[0]) {
+              btn.className += " ok";
+              state.score += 10;
+              if (state.score > state.best) state.best = state.score;
+              if (state.known.indexOf(item[0]) < 0) state.known.push(item[0]);
+              state.errors = state.errors.filter(function(c){return c !== item[0];});
+              $("playMsg").textContent = "إجابة صحيحة: " + item[1];
+            } else {
+              btn.className += " bad";
+              if (state.errors.indexOf(item[0]) < 0) state.errors.push(item[0]);
+              $("playMsg").textContent = "خطأ! الإجابة الصحيحة: " + item[1];
+            }
+            renderHome();
+            setTimeout(nextQuestion, 850);
+          };
+          opts.appendChild(btn);
+        })(choices[i]);
+      }
+      startTimer();
+    }
+
+    function clearErrors(){state.errors=[];renderErrors();renderHome();}
+    function toggleImages(){state.loadImages=!state.loadImages;renderHome();if(state.current)nextQuestion();}
+    function changeDuration(v){state.duration=Number(v)||10;}
+    function resetAll(){
+      stopTimer();
+      state.known=[];state.errors=[];state.best=0;state.score=0;state.qIndex=0;state.current=null;
+      renderHome();renderShields();renderErrors();openPage("home");
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
