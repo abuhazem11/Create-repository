@@ -1,0 +1,75 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html www/
+          if [ -f icon.png ]; then cp icon.png www/; fi
+
+      - name: Init Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "تحدي 200 علم" "com.abuhazem11.flagquiz" --web-dir=www
+          npx cap add android
+
+      - name: Configure Capacitor URL & App Name
+        run: |
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.abuhazem11.flagquiz",
+            "appName": "تحدي 200 علم",
+            "webDir": "www",
+            "server": {
+              "url": "https://abuhazem11.github.io/Create-repository/",
+              "cleartext": true
+            }
+          }
+          EOF
+          npx cap copy android
+
+      - name: Apply custom icon
+        run: |
+          if [ -f icon.png ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp icon.png "$dir/ic_launcher.png"
+              cp icon.png "$dir/ic_launcher_round.png"
+              cp icon.png "$dir/ic_launcher_foreground.png"
+            done
+          fi
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tahaddi-200-alam-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
