@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحدي 200 علم</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; }
+    #update-banner { display: none; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 14px; background: #1e293b; border-bottom: 1px solid #334155; font-size: 14px; }
+    .screen { display: none; min-height: 100dvh; padding: 16px; }
+    .screen.active { display: flex; flex-direction: column; justify-content: center; gap: 14px; max-width: 480px; margin: 0 auto; width: 100%; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 700; }
+    .flag-box { background: #1e293b; border-radius: 14px; padding: 12px; display: flex; justify-content: center; }
+    .flag-box img { width: 100%; max-width: 280px; height: 155px; object-fit: cover; border-radius: 10px; background: #0b1220; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { border: 0; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn.primary { background: #22c55e; color: #052e16; }
+    .btn.small { background: #334155; color: #f8fafc; padding: 7px 10px; font-size: 13px; }
+    .btn.opt { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .btn.ghost { background: transparent; color: #94a3b8; border: 1px dashed #475569; font-size: 13px; }
+    .result-box { background: #1e293b; border: 1px solid #22c55e; border-radius: 12px; padding: 14px; text-align: center; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div id="update-banner"></div>
+
+  <section id="screen-home" class="screen active">
+    <h1>تحدي 200 علم</h1>
+    <p>أعلى نتيجة: <strong id="best-score">0</strong></p>
+    <button id="start-btn" class="btn primary">ابدأ التحدي</button>
+  </section>
+
+  <section id="screen-game" class="screen">
+    <div class="top-bar">
+      <button id="back-home-btn" class="btn small">الرئيسية</button>
+      <span id="q-counter">1 / 200</span>
+      <span id="score-live">0 نقطة</span>
+      <span id="timer">10s</span>
+    </div>
+    <div class="flag-box"><img id="flag-img" alt="علم الدولة"></div>
+    <div id="options" class="options"></div>
+    <div id="result-box" class="result-box" style="display:none;"></div>
+    <button id="finish-demo-btn" class="btn ghost">إنهاء الجولة</button>
+  </section>
+
+  <script>
+    const CURRENT_VERSION = "1.1";
+    const REPO_API = "https://api.github.com/repos/abuhazem11/Create-repository/releases/latest";
+    const TOTAL_ROUNDS = 200;
+
+    const FLAGS_POOL = [
+      ["sy", "سوريا"], ["fr", "فرنسا"], ["jp", "اليابان"], ["br", "البرازيل"],
+      ["de", "ألمانيا"], ["it", "إيطاليا"], ["es", "إسبانيا"], ["gb", "بريطانيا"],
+      ["us", "أمريكا"], ["ca", "كندا"], ["ar", "الأرجنتين"], ["pt", "البرتغال"],
+      ["eg", "مصر"], ["sa", "السعودية"], ["ae", "الإمارات"], ["jo", "الأردن"],
+      ["lb", "لبنان"], ["iq", "العراق"], ["ma", "المغرب"], ["tn", "تونس"],
+      ["dz", "الجزائر"], ["tr", "تركيا"], ["kr", "كوريا الجنوبية"], ["cn", "الصين"],
+      ["in", "الهند"], ["au", "أستراليا"], ["mx", "المكسيك"], ["nl", "هولندا"],
+      ["be", "بلجيكا"], ["ch", "سويسرا"], ["se", "السويد"], ["no", "النرويج"],
+      ["pl", "بولندا"], ["gr", "اليونان"], ["ru", "روسيا"], ["ua", "أوكرانيا"],
+      ["ng", "نيجيريا"], ["za", "جنوب أفريقيا"], ["ke", "كينيا"], ["th", "تايلاند"]
+    ];
+
+    let rounds = [], index = 0, score = 0, timeLeft = 10, timerId = null, nextId = null, locked = false;
+    const flagImg = document.getElementById("flag-img");
+    const optionsEl = document.getElementById("options");
+    const counterEl = document.getElementById("q-counter");
+    const scoreLiveEl = document.getElementById("score-live");
+    const timerEl = document.getElementById("timer");
+    const resultBox = document.getElementById("result-box");
+
+    function showScreen(name) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + name)?.classList.add("active");
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function loadBest() {
+      const best = Number(localStorage.getItem("tahaddi_best_score") || 0);
+      document.getElementById("best-score").textContent = best;
+      return best;
+    }
+    function saveBest(val) {
+      if (val > loadBest()) {
+        localStorage.setItem("tahaddi_best_score", String(val));
+        loadBest();
+      }
+    }
+    function clearTimers() {
+      clearInterval(timerId); clearTimeout(nextId);
+      timerId = null; nextId = null;
+    }
+    function buildRounds() {
+      const list = [];
+      for (let i = 0; i < TOTAL_ROUNDS; i++) {
+        const [code, answer] = FLAGS_POOL[i % FLAGS_POOL.length];
+        const wrong = shuffle(FLAGS_POOL.filter(x => x[1] !== answer)).slice(0, 3).map(x => x[1]);
+        list.push({ code, answer, options: shuffle([answer, ...wrong]) });
+      }
+      return shuffle(list);
+    }
+    function startTimer() {
+      clearInterval(timerId);
+      timeLeft = 10;
+      timerEl.textContent = timeLeft + "s";
+      timerId = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = timeLeft + "s";
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          locked = true;
+          timerEl.textContent = "0s";
+          nextId = setTimeout(nextRound, 700);
+        }
+      }, 1000);
+    }
+    function renderRound() {
+      if (index >= rounds.length) return finishGame();
+      locked = false;
+      const q = rounds[index];
+      counterEl.textContent = `${index + 1} / ${TOTAL_ROUNDS}`;
+      scoreLiveEl.textContent = `${score} نقطة`;
+      flagImg.src = `https://flagcdn.com/w320/${q.code}.png`;
+      optionsEl.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn opt";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => pickAnswer(btn, opt, q.answer));
+        optionsEl.appendChild(btn);
+      });
+      startTimer();
+    }
+    function pickAnswer(btn, chosen, correct) {
+      if (locked) return;
+      locked = true;
+      clearInterval(timerId);
+      optionsEl.querySelectorAll(".btn.opt").forEach(b => {
+        b.disabled = true;
+        if (b.textContent === correct) { b.style.background = "#16a34a"; b.style.borderColor = "#22c55e"; }
+      });
+      if (chosen === correct) { score += 10; scoreLiveEl.textContent = `${score} نقطة`; }
+      else { btn.style.background = "#dc2626"; btn.style.borderColor = "#ef4444"; }
+      nextId = setTimeout(nextRound, 750);
+    }
+    function nextRound() { index++; renderRound(); }
+    function finishGame() {
+      clearTimers();
+      saveBest(score);
+      optionsEl.innerHTML = "";
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `<div><strong>انتهت الجولة</strong></div><div>نتيجتك: <strong>${score}</strong> | الأعلى: <strong>${loadBest()}</strong></div><button id="replay-btn" class="btn primary" style="margin-top:10px;">إعادة اللعب</button>`;
+      document.getElementById("replay-btn")?.addEventListener("click", startGame);
+    }
+    function startGame() {
+      clearTimers(); score = 0; index = 0;
+      resultBox.style.display = "none"; resultBox.innerHTML = "";
+      rounds = buildRounds();
+      showScreen("game");
+      renderRound();
+    }
+    document.getElementById("start-btn").addEventListener("click", startGame);
+    document.getElementById("finish-demo-btn").addEventListener("click", finishGame);
+    document.getElementById("back-home-btn").addEventListener("click", () => { clearTimers(); showScreen("home"); loadBest(); });
+
+    function normVer(v) { return String(v || "").replace(/^v/i, "").trim(); }
+    function isNewer(latest, current) {
+      const a = normVer(latest).split(".").map(Number);
+      const b = normVer(current).split(".").map(Number);
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        const d = (a[i] || 0) - (b[i] || 0);
+        if (d !== 0) return d > 0;
+      }
+      return false;
+    }
+    async function checkUpdate() {
+      try {
+        const res = await fetch(REPO_API, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (isNewer(data.tag_name, CURRENT_VERSION)) {
+          const asset = (data.assets || []).find(a => a.name.endsWith(".apk"));
+          const url = asset ? asset.browser_download_url : data.html_url;
+          const box = document.getElementById("update-banner");
+          box.innerHTML = `<span>تحديث جديد (${data.tag_name})</span><a href="${url}" target="_blank" rel="noopener" style="color:#38bdf8;">تحميل</a>`;
+          box.style.display = "flex";
+        }
+      } catch (_) {}
+    }
+    loadBest();
+    checkUpdate();
+  </script>
+</body>
+</html>
