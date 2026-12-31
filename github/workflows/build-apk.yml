@@ -1,0 +1,83 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Create Capacitor wrapper
+        run: |
+          mkdir -p android-wrapper
+          cd android-wrapper
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Flag Quiz 200" "com.abuhazem11.flagquiz200" --web-dir=www
+          mkdir -p www
+          echo "<h1>Loading...</h1>" > www/index.html
+          npx cap add android
+
+      - name: Point WebView to GitHub Pages URL
+        run: |
+          cat << 'EOF' > android-wrapper/android/app/src/main/assets/capacitor.config.json
+          {
+            "appId": "com.abuhazem11.flagquiz200",
+            "appName": "تحدي 200 علم",
+            "server": {
+              "url": "https://abuhazem11.github.io/Create-repository/",
+              "cleartext": false
+            }
+          }
+          EOF
+
+      - name: Set Arabic app name
+        run: |
+          python3 -c '
+          p = "android-wrapper/android/app/src/main/res/values/strings.xml"
+          s = open(p, encoding="utf-8").read()
+          s = s.replace("Flag Quiz 200", "تحدي 200 علم")
+          open(p, "w", encoding="utf-8").write(s)
+          '
+
+      - name: Apply custom icon.png to mipmap folders
+        run: |
+          python3 -c '
+          import shutil, glob, os
+          src = "icon.png"
+          if os.path.exists(src):
+              for d in glob.glob("android-wrapper/android/app/src/main/res/mipmap-*"):
+                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      dst = os.path.join(d, name)
+                      if os.path.exists(dst):
+                          shutil.copyfile(src, dst)
+          '
+
+      - name: Build Debug APK
+        run: |
+          cd android-wrapper/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flag-Quiz-200-APK
+          path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
