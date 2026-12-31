@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي 200 علم - v1.2</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --nav-h: 68px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      padding-bottom: calc(var(--nav-h) + 16px);
+    }
+
+    .page { display: none; padding: 16px; max-width: 640px; margin: 0 auto; }
+    .page.active { display: block; }
+
+    .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .muted { color: var(--muted); }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .flag-box {
+      background: #020617;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 175px;
+      margin-bottom: 14px;
+    }
+
+    .flag-box img {
+      max-width: 100%;
+      max-height: 155px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: #334155;
+      color: var(--text);
+      border: 0;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .opt-btn.correct { background: var(--ok); color: #052e16; }
+    .opt-btn.wrong { background: var(--bad); color: #fff; }
+
+    .feedback { min-height: 24px; font-weight: 700; margin: 12px 0 8px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary { background: #475569; color: #fff; }
+    .btn-danger { background: var(--bad); color: #fff; }
+
+    .opt-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+
+    #wrong-list { padding-right: 18px; line-height: 1.9; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active { color: var(--accent); font-weight: 700; }
+    .nav-btn span.icon { font-size: 18px; line-height: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. الرئيسية -->
+  <section id="page-home" class="page active">
+    <div class="card">
+      <div class="top-bar">
+        <span>السؤال: <strong id="q-index">1</strong> / <span id="q-total">0</span></span>
+        <span>النتيجة: <strong id="q-score">0</strong></span>
+        <span>الوقت: <strong id="q-timer">10</strong>ث</span>
+      </div>
+
+      <div class="flag-box">
+        <img id="flag-img" alt="علم الدولة" />
+      </div>
+
+      <div id="options-box" class="options-grid"></div>
+      <p id="feedback" class="feedback"></p>
+
+      <div class="actions">
+        <button class="btn" onclick="nextQuestion()">السؤال التالي</button>
+        <button class="btn btn-secondary" onclick="restartGame()">إعادة اللعب</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. الإحصائيات -->
+  <section id="page-stats" class="page">
+    <div class="card">
+      <h2>الإحصائيات</h2>
+      <p>أعلى نتيجة: <strong id="stat-best">0</strong></p>
+      <p>الإجابات الصحيحة: <strong id="stat-correct">0</strong></p>
+      <p>الأخطاء المسجلة: <strong id="stat-wrong">0</strong></p>
+      <p>عدد الأعلام في القائمة: <strong id="stat-total-flags">0</strong></p>
+    </div>
+  </section>
+
+  <!-- 3. المراجعة -->
+  <section id="page-review" class="page">
+    <div class="card">
+      <h2>مراجعة الأعلام</h2>
+      <p class="muted">الأعلام التي أخطأت فيها أو انتهى وقتها تظهر هنا.</p>
+      <ul id="wrong-list"></ul>
+    </div>
+  </section>
+
+  <!-- 4. الإعدادات -->
+  <section id="page-settings" class="page">
+    <div class="card">
+      <h2>الإعدادات</h2>
+      <label class="opt-row">
+        <input type="checkbox" id="opt-sound" checked onchange="saveSettings()" />
+        تفعيل المؤثرات الصوتية
+      </label>
+      <button class="btn btn-danger" onclick="resetProgress()">تصفير التقدم</button>
+    </div>
+  </section>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-btn active" data-target="page-home" onclick="switchPage(this)">
+      <span class="icon">🏁</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-target="page-stats" onclick="switchPage(this)">
+      <span class="icon">📊</span>
+      <span>الإحصائيات</span>
+    </button>
+    <button class="nav-btn" data-target="page-review" onclick="switchPage(this)">
+      <span class="icon">📚</span>
+      <span>المراجعة</span>
+    </button>
+    <button class="nav-btn" data-target="page-settings" onclick="switchPage(this)">
+      <span class="icon">⚙️</span>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <script>
+    const FLAGS = [
+      { name: 'سوريا', code: 'sy' }, { name: 'السعودية', code: 'sa' }, { name: 'مصر', code: 'eg' },
+      { name: 'الأردن', code: 'jo' }, { name: 'العراق', code: 'iq' }, { name: 'فلسطين', code: 'ps' },
+      { name: 'لبنان', code: 'lb' }, { name: 'المغرب', code: 'ma' }, { name: 'الجزائر', code: 'dz' },
+      { name: 'تونس', code: 'tn' }, { name: 'الإمارات', code: 'ae' }, { name: 'قطر', code: 'qa' },
+      { name: 'الكويت', code: 'kw' }, { name: 'عُمان', code: 'om' }, { name: 'اليمن', code: 'ye' },
+      { name: 'السودان', code: 'sd' }, { name: 'ليبيا', code: 'ly' }, { name: 'موريتانيا', code: 'mr' },
+      { name: 'الصومال', code: 'so' }, { name: 'جيبوتي', code: 'dj' }, { name: 'جزر القمر', code: 'km' },
+      { name: 'البحرين', code: 'bh' }, { name: 'تركيا', code: 'tr' }, { name: 'إيران', code: 'ir' },
+      { name: 'فرنسا', code: 'fr' }, { name: 'ألمانيا', code: 'de' }, { name: 'إسبانيا', code: 'es' },
+      { name: 'إيطاليا', code: 'it' }, { name: 'البرتغال', code: 'pt' }, { name: 'هولندا', code: 'nl' },
+      { name: 'بلجيكا', code: 'be' }, { name: 'سويسرا', code: 'ch' }, { name: 'النمسا', code: 'at' },
+      { name: 'السويد', code: 'se' }, { name: 'النرويج', code: 'no' }, { name: 'الدنمارك', code: 'dk' },
+      { name: 'فنلندا', code: 'fi' }, { name: 'بولندا', code: 'pl' }, { name: 'اليونان', code: 'gr' },
+      { name: 'روسيا', code: 'ru' }, { name: 'أوكرانيا', code: 'ua' }, { name: 'بريطانيا', code: 'gb' },
+      { name: 'إيرلندا', code: 'ie' }, { name: 'الولايات المتحدة', code: 'us' }, { name: 'كندا', code: 'ca' },
+      { name: 'المكسيك', code: 'mx' }, { name: 'البرازيل', code: 'br' }, { name: 'الأرجنتين', code: 'ar' },
+      { name: 'تشيلي', code: 'cl' }, { name: 'كولومبيا', code: 'co' }, { name: 'بيرو', code: 'pe' },
+      { name: 'اليابان', code: 'jp' }, { name: 'كوريا الجنوبية', code: 'kr' }, { name: 'الصين', code: 'cn' },
+      { name: 'الهند', code: 'in' }, { name: 'باكستان', code: 'pk' }, { name: 'إندونيسيا', code: 'id' },
+      { name: 'ماليزيا', code: 'my' }, { name: 'تايلاند', code: 'th' }, { name: 'أستراليا', code: 'au' },
+      { name: 'نيوزيلندا', code: 'nz' }, { name: 'جنوب أفريقيا', code: 'za' }, { name: 'نيجيريا', code: 'ng' },
+      { name: 'إثيوبيا', code: 'et' }, { name: 'كينيا', code: 'ke' }, { name: 'غانا', code: 'gh' },
+      { name: 'أفغانستان', code: 'af' }, { name: 'ألبانيا', code: 'al' }, { name: 'أندورا', code: 'ad' },
+      { name: 'أنغولا', code: 'ao' }, { name: 'أنتيغوا وباربودا', code: 'ag' }, { name: 'أرمينيا', code: 'am' },
+      { name: 'أذربيجان', code: 'az' }, { name: 'الباهاما', code: 'bs' }, { name: 'بنغلاديش', code: 'bd' },
+      { name: 'باربادوس', code: 'bb' }, { name: 'بيلاروسيا', code: 'by' }, { name: 'بليز', code: 'bz' },
+      { name: 'بنين', code: 'bj' }, { name: 'بوتان', code: 'bt' }, { name: 'بوليفيا', code: 'bo' },
+      { name: 'البوسنة والهرسك', code: 'ba' }, { name: 'بوتسوانا', code: 'bw' }, { name: 'بروناي', code: 'bn' },
+      { name: 'بلغاريا', code: 'bg' }, { name: 'بوركينا فاسو', code: 'bf' }, { name: 'بوروندي', code: 'bi' },
+      { name: 'الرأس الأخضر', code: 'cv' }, { name: 'كمبوديا', code: 'kh' }, { name: 'الكاميرون', code: 'cm' },
+      { name: 'أفريقيا الوسطى', code: 'cf' }, { name: 'تشاد', code: 'td' }, { name: 'قبرص', code: 'cy' },
+      { name: 'التشيك', code: 'cz' }, { name: 'الكونغو الديمقراطية', code: 'cd' }, { name: 'الكونغو', code: 'cg' },
+      { name: 'كوستاريكا', code: 'cr' }, { name: 'ساحل العاج', code: 'ci' }, { name: 'كرواتيا', code: 'hr' },
+      { name: 'كوبا', code: 'cu' }, { name: 'دومينيكا', code: 'dm' }, { name: 'الدومينيكان', code: 'do' },
+      { name: 'الإكوادور', code: 'ec' }, { name: 'السلفادور', code: 'sv' }, { name: 'غينيا الاستوائية', code: 'gq' },
+      { name: 'إريتريا', code: 'er' }, { name: 'إستونيا', code: 'ee' }, { name: 'إسواتيني', code: 'sz' },
+      { name: 'فيجي', code: 'fj' }, { name: 'الغابون', code: 'ga' }, { name: 'غامبيا', code: 'gm' },
+      { name: 'جورجيا', code: 'ge' }, { name: 'غرينادا', code: 'gd' }, { name: 'غواتيمالا', code: 'gt' },
+      { name: 'غينيا', code: 'gn' }, { name: 'غينيا بيساو', code: 'gw' }, { name: 'غيانا', code: 'gy' },
+      { name: 'هايتي', code: 'ht' }, { name: 'هندوراس', code: 'hn' }, { name: 'المجر', code: 'hu' },
+      { name: 'آيسلندا', code: 'is' }, { name: 'جامايكا', code: 'jm' }, { name: 'كازاخستان', code: 'kz' },
+      { name: 'كيريباتي', code: 'ki' }, { name: 'كوريا الشمالية', code: 'kp' }, { name: 'كوسوفو', code: 'xk' },
+      { name: 'قرغيزستان', code: 'kg' }, { name: 'لاوس', code: 'la' }, { name: 'لاتفيا', code: 'lv' },
+      { name: 'ليسوتو', code: 'ls' }, { name: 'ليبيريا', code: 'lr' }, { name: 'ليختنشتاين', code: 'li' },
+      { name: 'ليتوانيا', code: 'lt' }, { name: 'لوكسمبورغ', code: 'lu' }, { name: 'مدغشقر', code: 'mg' },
+      { name: 'مالاوي', code: 'mw' }, { name: 'جزر المالديف', code: 'mv' }, { name: 'مالي', code: 'ml' },
+      { name: 'مالطا', code: 'mt' }, { name: 'جزر مارشال', code: 'mh' }, { name: 'موريشيوس', code: 'mu' },
+      { name: 'ميكرونيزيا', code: 'fm' }, { name: 'مولدوفا', code: 'md' }, { name: 'موناكو', code: 'mc' },
+      { name: 'منغوليا', code: 'mn' }, { name: 'الجبل الأسود', code: 'me' }, { name: 'موزمبيق', code: 'mz' },
+      { name: 'ميانمار', code: 'mm' }, { name: 'ناميبيا', code: 'na' }, { name: 'ناورو', code: 'nr' },
+      { name: 'نيبال', code: 'np' }, { name: 'نيكاراغوا', code: 'ni' }, { name: 'النيجر', code: 'ne' },
+      { name: 'مقدونيا الشمالية', code: 'mk' }, { name: 'بالاو', code: 'pw' }, { name: 'بنما', code: 'pa' },
+      { name: 'بابوا غينيا الجديدة', code: 'pg' }, { name: 'باراغواي', code: 'py' }, { name: 'الفلبين', code: 'ph' },
+      { name: 'رومانيا', code: 'ro' }, { name: 'رواندا', code: 'rw' }, { name: 'سانت كيتس ونيفيس', code: 'kn' },
+      { name: 'سانت لوسيا', code: 'lc' }, { name: 'سانت فنسنت والغرينادين', code: 'vc' }, { name: 'ساموا', code: 'ws' },
+      { name: 'سان مارينو', code: 'sm' }, { name: 'ساو تومي وبرينسيبي', code: 'st' }, { name: 'السنغال', code: 'sn' },
+      { name: 'صربيا', code: 'rs' }, { name: 'سيشل', code: 'sc' }, { name: 'سيراليون', code: 'sl' },
+      { name: 'سنغافورة', code: 'sg' }, { name: 'سلوفاكيا', code: 'sk' }, { name: 'سلوفينيا', code: 'si' },
+      { name: 'جزر سليمان', code: 'sb' }, { name: 'سريلانكا', code: 'lk' }, { name: 'سورينام', code: 'sr' },
+      { name: 'طاجيكستان', code: 'tj' }, { name: 'تنزانيا', code: 'tz' }, { name: 'تيمور الشرقية', code: 'tl' },
+      { name: 'توغو', code: 'tg' }, { name: 'تونغا', code: 'to' }, { name: 'ترينيداد وتوباغو', code: 'tt' },
+      { name: 'تركمانستان', code: 'tm' }, { name: 'توفالو', code: 'tv' }, { name: 'أوغندا', code: 'ug' },
+      { name: 'أوروغواي', code: 'uy' }, { name: 'أوزبكستان', code: 'uz' }, { name: 'فانواتو', code: 'vu' },
+      { name: 'الفاتيكان', code: 'va' }, { name: 'فنزويلا', code: 've' }, { name: 'فيتنام', code: 'vn' },
+      { name: 'زامبيا', code: 'zm' }, { name: 'زيمبابوي', code: 'zw' }, { name: 'تايوان', code: 'tw' },
+      { name: 'هونغ كونغ', code: 'hk' }, { name: 'ماكاو', code: 'mo' }, { name: 'بورتوريكو', code: 'pr' },
+      { name: 'غرينلاند', code: 'gl' }, { name: 'أروبا', code: 'aw' }, { name: 'برمودا', code: 'bm' },
+      { name: 'جزر كايمان', code: 'ky' }, { name: 'جزر فارو', code: 'fo' }, { name: 'جبل طارق', code: 'gi' },
+      { name: 'غوام', code: 'gu' }, { name: 'جزيرة مان', code: 'im' }, { name: 'جيرسي', code: 'je' },
+      { name: 'مارتينيك', code: 'mq' }, { name: 'كاليدونيا الجديدة', code: 'nc' }, { name: 'تاهيتي', code: 'pf' }
+    ];
+
+    const STORAGE_KEY = 'alam200_v12_state';
+    const defaultState = { best: 0, correct: 0, wrong: 0, wrongFlags: [], sound: true };
+    let state = loadState();
+
+    let deck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let timerId = null;
+    let timeLeft = 10;
+    let answered = false;
+
+    function loadState() {
+      try { return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+      catch { return { ...defaultState }; }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderStats();
+    }
+
+    function switchPage(btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(btn.dataset.target).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function playBeep(ok) {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = ok ? 660 : 220;
+        osc.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.14);
+      } catch {}
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timeLeft = 10;
+      document.getElementById('q-timer').textContent = timeLeft;
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        document.getElementById('q-timer').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = deck[currentIdx];
+      document.getElementById('q-index').textContent = currentIdx + 1;
+      document.getElementById('q-total').textContent = deck.length;
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('feedback').textContent = '';
+
+      const img = document.getElementById('flag-img');
+      img.src = `https://flagcdn.com/w320/${item.code}.png`;
+      img.alt = `علم ${item.name}`;
+
+      const distractors = shuffle(FLAGS.filter(f => f.code !== item.code)).slice(0, 3);
+      const options = shuffle([item, ...distractors]);
+
+      const box = document.getElementById('options-box');
+      box.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt.name;
+        btn.onclick = () => checkAnswer(opt, item, btn);
+        box.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function checkAnswer(chosen, target, btn) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+
+      document.querySelectorAll('.opt-btn').forEach(b => {
+        if (b.textContent === target.name) b.classList.add('correct');
+      });
+
+      if (chosen.code === target.code) {
+        btn.classList.add('correct');
+        score += 1;
+        state.correct += 1;
+        if (score > state.best) state.best = score;
+        document.getElementById('feedback').textContent = 'إجابة صحيحة!';
+        playBeep(true);
+      } else {
+        btn.classList.add('wrong');
+        state.wrong += 1;
+        if (!state.wrongFlags.includes(target.name)) state.wrongFlags.unshift(target.name);
+        document.getElementById('feedback').textContent = `خطأ — الإجابة: ${target.name}`;
+        playBeep(false);
+      }
+      document.getElementById('q-score').textContent = score;
+      saveState();
+    }
+
+    function handleTimeout() {
+      if (answered) return;
+      answered = true;
+      const target = deck[currentIdx];
+      state.wrong += 1;
+      if (!state.wrongFlags.includes(target.name)) state.wrongFlags.unshift(target.name);
+      document.querySelectorAll('.opt-btn').forEach(b => {
+        if (b.textContent === target.name) b.classList.add('correct');
+      });
+      document.getElementById('feedback').textContent = `انتهى الوقت — الإجابة: ${target.name}`;
+      playBeep(false);
+      saveState();
+    }
+
+    function nextQuestion() {
+      currentIdx = (currentIdx + 1) % deck.length;
+      renderQuestion();
+    }
+
+    function restartGame() {
+      score = 0;
+      currentIdx = 0;
+      deck = shuffle(FLAGS);
+      renderQuestion();
+    }
+
+    function saveSettings() {
+      state.sound = document.getElementById('opt-sound').checked;
+      saveState();
+    }
+
+    function resetProgress() {
+      state = { ...defaultState };
+      score = 0;
+      saveState();
+      renderQuestion();
+    }
+
+    function renderStats() {
+      document.getElementById('stat-best').textContent = state.best;
+      document.getElementById('stat-correct').textContent = state.correct;
+      document.getElementById('stat-wrong').textContent = state.wrong;
+      document.getElementById('stat-total-flags').textContent = FLAGS.length;
+      const ul = document.getElementById('wrong-list');
+      ul.innerHTML = state.wrongFlags.slice(0, 100).map(f => `<li>${f}</li>`).join('') || '<li>لا توجد أخطاء بعد</li>';
+    }
+
+    document.getElementById('opt-sound').checked = state.sound;
+    renderStats();
+    restartGame();
+  </script>
+</body>
+</html>
