@@ -2,494 +2,340 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>تحدي 200 علم — v1.5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<title>تحدي 200 علم — v1.6</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,sans-serif;background:#0b1220;color:#f1f5f9;line-height:1.5}
-.box{max-width:740px;margin:0 auto;padding:12px}
-.hidden{display:none!important}
-.splash{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
-.logo{width:92px;height:92px;border-radius:22px;background:#0284c7;display:flex;align-items:center;justify-content:center;font-size:42px}
-.creator{color:#38bdf8;font-weight:700;font-size:15px}
-.card{background:#121c33;border:1px solid #1e2d4d;border-radius:14px;padding:14px;margin-bottom:12px}
-.btn{background:#38bdf8;color:#061021;border:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer}
-.btn.sec{background:#1e2d4d;color:#f1f5f9}
-.btn.ok{background:#22c55e;color:#052e16}
-.btn.bad{background:#ef4444;color:#fff}
-.btn.warn{background:#f59e0b;color:#1f1300}
-.btn.full{width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
-.nav button{flex:1;min-width:68px;white-space:nowrap;padding:8px 6px;font-size:13px}
-.flag-wrap{background:#0f172a;border:1px solid #1e2d4d;border-radius:12px;padding:12px;text-align:center;margin:10px 0;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.flag-img{max-width:180px;max-height:110px;border-radius:8px}
-.stat{background:#0f172a;border:1px solid #1e2d4d;border-radius:10px;padding:8px;text-align:center;font-size:12px}
-.stat b{display:block;font-size:17px;color:#38bdf8;margin-top:2px}
-input,textarea{width:100%;background:#0f172a;color:#f1f5f9;border:1px solid #334155;border-radius:10px;padding:9px;font-family:inherit;font-size:14px;margin-top:6px}
-.pill{display:inline-block;background:#1e2d4d;color:#bae6fd;padding:3px 9px;border-radius:99px;font-size:12px}
-.opt{background:#16223d;color:#f1f5f9;border:1px solid #263961;border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer}
-.opt.correct{background:#166534;border-color:#22c55e}
-.opt.wrong{background:#7f1d1d;border-color:#ef4444}
-.muted{color:#94a3b8;font-size:12px}
-.bar{height:8px;background:#0f172a;border-radius:99px;overflow:hidden;margin-top:6px}
-.bar>div{height:100%;background:#38bdf8;width:0}
-.lb-item{display:flex;justify-content:space-between;padding:8px 10px;background:#0f172a;border-radius:8px;margin-top:6px;font-size:13px}
-.badge{padding:8px;border-radius:10px;background:#0f172a;border:1px solid #1e2d4d;text-align:center;font-size:12px;opacity:.45}
-.badge.on{opacity:1;border-color:#f59e0b;background:#1e1b0f}
-#errLog{background:#2a0d12;color:#fecaca;border:1px solid #ef4444;border-radius:10px;padding:8px;font-size:12px;margin-bottom:10px;display:none;word-break:break-word}
+:root{--bg:#0b1220;--panel:#121c33;--panel2:#0f172a;--line:#263858;--text:#f1f5f9;--muted:#9aabc2;--blue:#38bdf8;--green:#22c55e;--red:#ef4444;--gold:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at top,#142342 0,var(--bg) 48%);color:var(--text);line-height:1.55}
+button,input,textarea{font:inherit}button{touch-action:manipulation}
+.box{max-width:780px;margin:0 auto;padding:12px}.hidden{display:none!important}
+.splash{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px}
+.logo{width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 14px 38px #0284c744}
+h1,h2,h3,h4,p{margin-top:0}.creator{color:var(--blue);font-weight:700;font-size:14px}.muted{color:var(--muted);font-size:12px}.tiny{font-size:11px;color:var(--muted)}
+.card{background:linear-gradient(160deg,#14213b,var(--panel));border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 8px 24px #00000015}
+.btn{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#061021;border:0;border-radius:11px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s,filter .12s;min-height:40px}
+.btn:active,.opt:active{transform:scale(.98);filter:brightness(.94)}.btn.sec{background:#233454;color:var(--text);border:1px solid #344969}.btn.ok{background:#22c55e;color:#052e16}.btn.bad{background:#ef4444;color:#fff}.btn.warn{background:#f59e0b;color:#201400}.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;margin-bottom:10px;overscroll-behavior-x:contain}.nav button{flex:1;min-width:68px;white-space:nowrap;padding:8px 7px;font-size:13px}
+.pill{display:inline-block;background:#1d3152;color:#c8eaff;padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid #2b456b}.flag-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:12px 0;min-height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.flag-img{display:block;max-width:190px;max-height:118px;width:auto;height:auto;object-fit:contain;border-radius:7px;box-shadow:0 4px 18px #0005}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12px;min-width:0}.stat b{display:block;font-size:19px;color:var(--blue);margin-top:3px}
+input,textarea{width:100%;background:#0b1426;color:var(--text);border:1px solid #344969;border-radius:10px;padding:10px;font-family:inherit;font-size:14px;margin-top:6px;outline:none}input:focus,textarea:focus{border-color:var(--blue)}
+.opt{background:#1a2a47;color:var(--text);border:1px solid #304667;border-radius:12px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer;min-width:0;overflow-wrap:anywhere;min-height:48px;text-align:center;transition:background .15s,border .15s}.opt.correct{background:#14532d;border-color:#22c55e}.opt.wrong{background:#7f1d1d;border-color:#ef4444}.opt:disabled{cursor:default}
+.bar{height:9px;background:#0a1324;border:1px solid #1c2d4b;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:linear-gradient(90deg,#0ea5e9,#38bdf8);width:0;transition:width .25s}
+.lb-item{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--panel2);border:1px solid #1e2d49;border-radius:10px;margin-top:7px;font-size:13px}.badge{padding:10px 6px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);text-align:center;font-size:11px;opacity:.58}.badge.on{opacity:1;border-color:var(--gold);background:#29220f;box-shadow:0 0 18px #f59e0b22}.badge .emoji{font-size:23px;margin-bottom:3px}.shield-progress{height:7px;background:#0a1324;border-radius:99px;overflow:hidden;margin-top:10px}.shield-progress>div{height:100%;background:linear-gradient(90deg,#f59e0b,#fde68a);width:0}
+#errLog{background:#2a0d12;color:#fecaca;border:1px solid var(--red);border-radius:10px;padding:9px;font-size:12px;margin-bottom:10px;display:none;word-break:break-word;white-space:pre-wrap}
+.feedback{padding:10px;border-radius:11px;background:#0d182b;border:1px solid #263858;min-height:44px;font-size:13px}.feedback.good{border-color:#166534;color:#bbf7d0}.feedback.bad{border-color:#7f1d1d;color:#fecaca}
+.topic-tag{font-size:11px;color:#bfdbfe;background:#1d3152;border-radius:6px;padding:3px 7px}.question-title{font-size:18px;font-weight:800;line-height:1.65}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.mode-card{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:right;min-height:75px}.mode-card small{font-weight:400;opacity:.8;font-size:11px}
+@media(max-width:380px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:8px}.card{padding:12px}.question-title{font-size:16px}.btn{padding:9px 10px}}
 </style>
 </head>
 <body>
 <div class="box">
-<div id="errLog"></div>
-
+<div id="errLog" role="alert" aria-live="polite"></div>
 <section id="splash" class="splash">
-<div class="logo">🏳️</div>
-<h1 style="margin:0;font-size:28px">تحدي 200 علم</h1>
-<div class="pill">الإصدار v1.5 — Build 11</div>
-<div class="creator">تطبيق منشأ من قبل عبد الحميد السلوم (أبو حازم)</div>
-<button id="startBtn" class="btn full" style="max-width:260px;padding:13px;font-size:16px">🚀 ستارت</button>
+  <div class="logo">🌍</div>
+  <h1 style="margin:0;font-size:29px">تحدي 200 علم</h1>
+  <div class="pill">الإصدار v1.6 — Build 12</div>
+  <div class="creator">تطبيق أبو حازم</div>
+  <p class="muted" style="max-width:330px">اختبر معلوماتك في الأعلام والعواصم والجغرافيا والتاريخ، واجمع الدروع وارفع نتيجتك!</p>
+  <button id="startBtn" type="button" class="btn full" style="max-width:280px;padding:14px;font-size:16px">🚀 ابدأ التحدي</button>
 </section>
-
 <main id="app" class="hidden">
-<div class="nav">
-<button class="btn" data-page="home">الرئيسية</button>
-<button class="btn sec" data-page="play">اللعب</button>
-<button class="btn sec" data-page="friends">الأصدقاء</button>
-<button class="btn sec" data-page="errors">الأخطاء</button>
-<button class="btn sec" data-page="settings">الإعدادات</button>
-</div>
-
-<section id="page-home">
-<div class="card">
-<div class="row">
-<div><h3 style="margin:0">أهلاً يا أبو حازم 👋</h3><span class="muted">اختر الصعوبة والوضع</span></div>
-<span class="pill" id="homeDiffBadge">متوسط (10ث)</span>
-</div>
-<div class="grid3" style="margin-top:10px">
-<div class="stat">أفضل 200 علم<b id="bestFlags">0</b></div>
-<div class="stat">أفضل العواصم<b id="bestCapitals">0</b></div>
-<div class="stat">أفضل القارات<b id="bestContinents">0</b></div>
-</div>
-</div>
-
-<div class="card">
-<h4>🎚️ مستوى الصعوبة</h4>
-<div class="grid3">
-<button class="btn sec" data-diff="easy">سهل (15ث)</button>
-<button class="btn" data-diff="medium">متوسط (10ث)</button>
-<button class="btn sec" data-diff="hard">صعب (5ث)</button>
-</div>
-</div>
-
-<div class="card">
-<h4>🎮 الألعاب</h4>
-<div class="grid">
-<button class="btn full" data-mode="flags">🏳️ تحدي 200 علم</button>
-<button class="btn sec full" data-mode="capitals">🏛️ لعبة العواصم</button>
-<button class="btn sec full" data-mode="continents">🌍 لعبة القارات</button>
-<button class="btn warn full" data-mode="errors">🔁 تدريب الأخطاء</button>
-</div>
-</div>
-
-<div class="card">
-<h4>🛡️ الدروع</h4>
-<div class="grid3" id="shieldsBox"></div>
-</div>
-</section>
-
-<section id="page-play" class="hidden">
-<div class="card">
-<div class="row">
-<span class="pill" id="modeLabel">تحدي 200 علم</span>
-<span class="pill" id="timerBadge">⏱️ 10</span>
-<span class="pill" id="scoreBadge">✅ 0 | 0/0</span>
-</div>
-<div class="bar"><div id="progressBar"></div></div>
-<div class="flag-wrap">
-<div id="flagArea"></div>
-<div id="qText" style="margin-top:8px;font-weight:700;font-size:16px"></div>
-</div>
-<div class="grid" id="optionsBox"></div>
-<div class="row" style="margin-top:10px">
-<span id="feedback" class="muted"></span>
-<button class="btn sec" data-page="home">الرئيسية</button>
-</div>
-</div>
-</section>
-
-<section id="page-friends" class="hidden">
-<div class="card">
-<h3>👥 غرفة الأصدقاء</h3>
-<input id="playerName" placeholder="اسمك">
-<input id="roomCode" placeholder="رمز الغرفة (FLAG-200)">
-<div class="row" style="margin-top:8px">
-<button class="btn" id="saveRoomBtn">حفظ</button>
-<button class="btn ok" id="shareBtn">نسخ نتيجتي</button>
-</div>
-<div id="sharePreview" class="muted" style="margin-top:6px"></div>
-</div>
-<div class="card">
-<h4>استيراد نتائج (الاسم|النتيجة)</h4>
-<textarea id="importText" rows="3"></textarea>
-<div class="row" style="margin-top:8px">
-<button class="btn" id="importBtn">استيراد</button>
-<button class="btn bad" id="clearLbBtn">مسح</button>
-</div>
-</div>
-<div class="card">
-<h4>🏆 المتصدرون</h4>
-<div id="lbList"></div>
-</div>
-</section>
-
-<section id="page-errors" class="hidden">
-<div class="card">
-<div class="row">
-<h3 style="margin:0">❌ الأخطاء (<span id="errCount">0</span>)</h3>
-<button class="btn warn" data-mode="errors">تدريب</button>
-</div>
-<div id="errorsList" style="margin-top:8px"></div>
-<button class="btn bad full" style="margin-top:10px" id="clearErrBtn">مسح الأخطاء</button>
-</div>
-</section>
-
-<section id="page-settings" class="hidden">
-<div class="card">
-<h3>⚙️ الإعدادات</h3>
-<p><b>تحدي 200 علم — v1.5</b> | منشأ من قبل عبد الحميد السلوم</p>
-<div class="row">
-<a class="btn ok" href="https://github.com/abuhazem11/Create-repository/releases" target="_blank" style="text-decoration:none">APK</a>
-<a class="btn sec" href="https://abuhazem11.github.io/Create-repository/" target="_blank" style="text-decoration:none">الويب</a>
-</div>
-</div>
-<button class="btn bad full" id="resetBtn">إعادة ضبط الكل</button>
-</section>
+  <div class="nav">
+    <button type="button" class="btn" data-page="home">الرئيسية</button>
+    <button type="button" class="btn sec" data-page="play">اللعب</button>
+    <button type="button" class="btn sec" data-page="friends">الأصدقاء</button>
+    <button type="button" class="btn sec" data-page="errors">الأخطاء</button>
+    <button type="button" class="btn sec" data-page="settings">الإعدادات</button>
+  </div>
+  <section id="page-home">
+    <div class="card">
+      <div class="row"><div><h3 style="margin:0">مرحباً بك في التحدي 👋</h3><span class="muted">اختر اللعبة وابدأ بتحطيم أرقامك</span></div><span class="pill" id="homeDiffBadge">متوسط • 10 ث</span></div>
+      <div class="grid3" style="margin-top:12px">
+        <div class="stat">أفضل نتيجة أعلام<b id="bestFlags">0</b></div>
+        <div class="stat">أفضل جغرافيا<b id="bestGeo">0</b></div>
+        <div class="stat">أفضل تاريخ<b id="bestHistory">0</b></div>
+      </div>
+      <div class="grid3" style="margin-top:8px">
+        <div class="stat">إجابات صحيحة<b id="totalCorrect">0</b></div>
+        <div class="stat">جولات مكتملة<b id="totalRounds">0</b></div>
+        <div class="stat">عدد الأعلام<b id="dataCount">0</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h4 style="margin:0">🎚️ مستوى الصعوبة</h4><span class="muted">يحدد وقت السؤال</span></div>
+      <div class="grid3" style="margin-top:10px">
+        <button type="button" class="btn sec" data-diff="easy">سهل • 15 ث</button>
+        <button type="button" class="btn" data-diff="medium">متوسط • 10 ث</button>
+        <button type="button" class="btn sec" data-diff="hard">صعب • 5 ث</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h4 style="margin:0">🏳️ ألعاب الأعلام والدول</h4><span class="topic-tag">7 ألعاب</span></div>
+      <div class="grid" style="margin-top:10px">
+        <button type="button" class="btn mode-card full" data-mode="flags">🏳️ تحدي الأعلام<small>اختر الدولة صاحبة العلم</small></button>
+        <button type="button" class="btn sec mode-card full" data-mode="capitals">🏛️ لعبة العواصم<small>اختر عاصمة الدولة</small></button>
+        <button type="button" class="btn sec mode-card full" data-mode="continents">🌐 تحدي القارات<small>حدد قارة الدولة</small></button>
+        <button type="button" class="btn sec mode-card full" data-mode="reverseCapitals">🔄 من العاصمة إلى الدولة<small>اعرف الدولة من عاصمتها</small></button>
+        <button type="button" class="btn sec mode-card full" data-mode="trueFalse">✅ صح أم خطأ<small>تحقق من معلومة العاصمة</small></button>
+        <button type="button" class="btn sec mode-card full" data-mode="hiddenFlags">🕵️ العلم المخفي<small>يتضح العلم تدريجياً</small></button>
+        <button type="button" class="btn warn mode-card full" data-mode="errors">🔁 مراجعة الأخطاء<small>أعد الأسئلة التي أخطأت بها</small></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h4 style="margin:0">🧠 اختبارات المعرفة</h4><span class="topic-tag">3 ألعاب جديدة</span></div>
+      <div class="grid" style="margin-top:10px">
+        <button type="button" class="btn ok mode-card full" data-mode="geography">🌍 تحدي الجغرافيا<small>أنهار وجبال ومحيطات ومعالم</small></button>
+        <button type="button" class="btn ok mode-card full" data-mode="history">📜 تحدي التاريخ<small>حضارات وأحداث وشخصيات تاريخية</small></button>
+        <button type="button" class="btn warn mode-card full" data-mode="mixed">⚡ التحدي الشامل<small>مزيج من الجغرافيا والتاريخ</small></button>
+      </div>
+      <p class="tiny" style="margin:9px 0 0">تحتوي أسئلة الجغرافيا والتاريخ على أربعة اختيارات مع توضيح مختصر للإجابة.</p>
+    </div>
+    <div class="card">
+      <div class="section-title"><h4 style="margin:0">🏅 مسار الدروع</h4><span class="pill" id="shieldSummary">0 / 8</span></div>
+      <p class="muted" style="margin:5px 0">الدروع مرتبطة بعدد الأعلام الصحيحة في أفضل جولة، وتتكيف تلقائياً مع عدد الأعلام الموجود في قاعدة البيانات.</p>
+      <div class="grid3" id="shieldsBox"></div>
+      <div class="row" style="margin-top:10px"><span class="muted" id="shieldProgressText">تقدمك: 0</span><b id="nextShieldText" class="tiny"></b></div>
+      <div class="shield-progress"><div id="shieldProgressBar"></div></div>
+    </div>
+  </section>
+  <section id="page-play" class="hidden">
+    <div class="card">
+      <div class="row">
+        <span class="pill" id="modeLabel">اللعب</span><span class="pill" id="timerBadge">⏱️ 10</span><span class="pill" id="scoreBadge">✅ 0 | 0/0</span><span class="pill" id="streakBadge">🔥 0</span>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <div class="row" style="margin-top:9px"><span class="topic-tag" id="questionCategory">السؤال</span><span class="tiny" id="questionNumber">السؤال 1</span></div>
+      <div class="flag-wrap"><div id="flagArea"></div><div id="qText" class="question-title"></div></div>
+      <div class="grid" id="optionsBox"></div>
+      <div id="feedback" class="feedback" style="margin-top:10px" aria-live="polite">اختر الإجابة الصحيحة.</div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn warn" id="hintBtn">🌓 حذف إجابتين</button><button type="button" class="btn sec" id="quitBtn">إنهاء الجولة</button><button type="button" class="btn sec" data-page="home">الرئيسية</button></div>
+    </div>
+  </section>
+  <section id="page-friends" class="hidden">
+    <div class="card">
+      <h3>👥 مشاركة النتائج</h3>
+      <p class="muted">يمكنك نسخ نتيجتك وإرسالها لصديقك. هذه النسخة تحفظ النتائج على الجهاز، ولا تنشئ منافسة مباشرة عبر الإنترنت.</p>
+      <input id="playerName" maxlength="40" placeholder="اسم اللاعب">
+      <input id="roomCode" maxlength="40" placeholder="رمز المجموعة (اختياري)">
+      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="saveRoomBtn">حفظ البيانات</button><button type="button" class="btn ok" id="shareBtn">نسخ نتيجتي</button></div>
+      <div id="sharePreview" class="muted" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h4>استيراد نتائج الأصدقاء</h4><p class="tiny">كل سطر بهذا الشكل: الاسم|النتيجة</p>
+      <textarea id="importText" rows="3" placeholder="أحمد|35"></textarea>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="importBtn">استيراد</button><button type="button" class="btn bad" id="clearLbBtn">مسح القائمة</button></div>
+    </div>
+    <div class="card"><h4>🏆 لوحة النتائج</h4><div id="lbList"></div></div>
+  </section>
+  <section id="page-errors" class="hidden">
+    <div class="card">
+      <div class="row"><h3 style="margin:0">❌ سجل الأخطاء</h3><span class="pill" id="errCount">0</span></div>
+      <p class="muted">تظهر هنا الدول والأسئلة التي أخطأت بها، ويمكنك إعادة تدريب أسئلة الدول.</p>
+      <div id="errorsList" style="margin-top:8px"></div>
+      <button type="button" class="btn bad full" style="margin-top:10px" id="clearErrBtn">مسح سجل الأخطاء</button>
+    </div>
+  </section>
+  <section id="page-settings" class="hidden">
+    <div class="card">
+      <h3>⚙️ الإعدادات والمعلومات</h3>
+      <p><b>تحدي 200 علم — v1.6 Build 12</b></p>
+      <p class="muted">تطوير واجهة اللعب، وإضافة تحدي الجغرافيا والتاريخ والتحدي الشامل، وتحسين نظام الدروع والإحصائيات.</p>
+      <div class="row"><a class="btn ok" href="https://github.com/abuhazem11/Create-repository/releases" target="_blank" rel="noopener" style="text-decoration:none">إصدارات APK</a><a class="btn sec" href="https://abuhazem11.github.io/Create-repository/" target="_blank" rel="noopener" style="text-decoration:none">فتح نسخة الويب</a></div>
+    </div>
+    <div class="card"><h4>💾 البيانات</h4><p class="muted">يتم حفظ النتائج والأخطاء محلياً في متصفح الجهاز. مسح بيانات المتصفح قد يؤدي إلى فقدانها.</p><button type="button" class="btn bad full" id="resetBtn">إعادة ضبط جميع البيانات</button></div>
+  </section>
 </main>
 </div>
-
+<script>
+window.addEventListener('error',function(event){var box=document.getElementById('errLog');if(box){box.style.display='block';box.textContent='خطأ JavaScript في السطر '+(event.lineno||'?')+': '+(event.message||'تعذر تشغيل البرنامج');}});
+</script>
 <script>
 (function(){
-const errBox = document.getElementById("errLog");
-window.onerror = function(msg, src, line){
-errBox.style.display = "block";
-errBox.textContent = "خطأ في السطر " + line + ": " + msg;
-};
+'use strict';
+var errBox=document.getElementById('errLog');
+function fatal(message){if(!errBox)return;errBox.style.display='block';errBox.textContent='تعذر تشغيل جزء من التطبيق: '+String(message||'خطأ غير معروف');}
+window.addEventListener('error',function(e){fatal(e.message||'خطأ JavaScript');});
+window.addEventListener('unhandledrejection',function(e){fatal(e.reason&&e.reason.message?e.reason.message:e.reason);});
 
-function safeGet(k, def){
-try{ const v = localStorage.getItem(k); return v === null ? def : v; }catch(e){ return def; }
-}
-function safeSet(k, v){
-try{ localStorage.setItem(k, String(v)); }catch(e){}
-}
-function safeJSON(k, def){
-try{ const d = JSON.parse(safeGet(k, "null")); return d ?? def; }catch(e){ return def; }
-}
-
-// 200 دولة وإقليماً
-const DATA = [
-["sy","سوريا","دمشق","آسيا"],["eg","مصر","القاهرة","أفريقيا"],["sa","السعودية","الرياض","آسيا"],["ae","الإمارات","أبوظبي","آسيا"],["jo","الأردن","عمّان","آسيا"],
-["iq","العراق","بغداد","آسيا"],["lb","لبنان","بيروت","آسيا"],["ps","فلسطين","القدس","آسيا"],["kw","الكويت","الكويت","آسيا"],["qa","قطر","الدوحة","آسيا"],
-["bh","البحرين","المنامة","آسيا"],["om","عُمان","مسقط","آسيا"],["ye","اليمن","صنعاء","آسيا"],["ma","المغرب","الرباط","أفريقيا"],["dz","الجزائر","الجزائر","أفريقيا"],
-["tn","تونس","تونس","أفريقيا"],["ly","ليبيا","طرابلس","أفريقيا"],["sd","السودان","الخرطوم","أفريقيا"],["tr","تركيا","أنقرة","آسيا"],["fr","فرنسا","باريس","أوروبا"],
-["de","ألمانيا","برلين","أوروبا"],["es","إسبانيا","مدريد","أوروبا"],["it","إيطاليا","روما","أوروبا"],["gb","بريطانيا","لندن","أوروبا"],["us","أمريكا","واشنطن","أمريكا الشمالية"],
-["ca","كندا","أوتاوا","أمريكا الشمالية"],["br","البرازيل","برازيليا","أمريكا الجنوبية"],["ar","الأرجنتين","بوينس آيرس","أمريكا الجنوبية"],["jp","اليابان","طوكيو","آسيا"],["cn","الصين","بكين","آسيا"],
-["in","الهند","نيودلهي","آسيا"],["au","أستراليا","كانبرا","أوقيانوسيا"],["za","جنوب أفريقيا","بريتوريا","أفريقيا"],["ng","نيجيريا","أبوجا","أفريقيا"],["ru","روسيا","موسكو","أوروبا"],
-
-["af","أفغانستان","كابل","آسيا"],["al","ألبانيا","تيرانا","أوروبا"],["ad","أندورا","أندورا لا فيلا","أوروبا"],["ao","أنغولا","لواندا","أفريقيا"],["ag","أنتيغوا وباربودا","سانت جونز","أمريكا الشمالية"],
-["am","أرمينيا","يريفان","آسيا"],["at","النمسا","فيينا","أوروبا"],["az","أذربيجان","باكو","آسيا"],["bs","جزر البهاما","ناسو","أمريكا الشمالية"],["bd","بنغلاديش","دكا","آسيا"],
-["bb","باربادوس","بريدجتاون","أمريكا الشمالية"],["by","بيلاروس","مينسك","أوروبا"],["be","بلجيكا","بروكسل","أوروبا"],["bz","بليز","بلموبان","أمريكا الشمالية"],["bj","بنين","بورتو نوفو","أفريقيا"],
-["bt","بوتان","تيمفو","آسيا"],["bo","بوليفيا","سوكري","أمريكا الجنوبية"],["ba","البوسنة والهرسك","سراييفو","أوروبا"],["bw","بوتسوانا","غابورون","أفريقيا"],["bn","بروناي","بندر سري بكاوان","آسيا"],
-["bg","بلغاريا","صوفيا","أوروبا"],["bf","بوركينا فاسو","واغادوغو","أفريقيا"],["bi","بوروندي","غيتيغا","أفريقيا"],["kh","كمبوديا","بنوم بنه","آسيا"],["cm","الكاميرون","ياوندي","أفريقيا"],
-["cv","الرأس الأخضر","برايا","أفريقيا"],["cf","جمهورية أفريقيا الوسطى","بانغي","أفريقيا"],["td","تشاد","نجامينا","أفريقيا"],["cl","تشيلي","سانتياغو","أمريكا الجنوبية"],["co","كولومبيا","بوغوتا","أمريكا الجنوبية"],
-["km","جزر القمر","موروني","أفريقيا"],["cg","جمهورية الكونغو","برازافيل","أفريقيا"],["cd","جمهورية الكونغو الديمقراطية","كينشاسا","أفريقيا"],["cr","كوستاريكا","سان خوسيه","أمريكا الشمالية"],["hr","كرواتيا","زغرب","أوروبا"],
-["cu","كوبا","هافانا","أمريكا الشمالية"],["cy","قبرص","نيقوسيا","آسيا"],["cz","التشيك","براغ","أوروبا"],["dk","الدنمارك","كوبنهاغن","أوروبا"],["dj","جيبوتي","جيبوتي","أفريقيا"],
-["dm","دومينيكا","روسو","أمريكا الشمالية"],["do","جمهورية الدومينيكان","سانتو دومينغو","أمريكا الشمالية"],["ec","الإكوادور","كيتو","أمريكا الجنوبية"],["sv","السلفادور","سان سلفادور","أمريكا الشمالية"],["gq","غينيا الاستوائية","مالابو","أفريقيا"],
-["er","إريتريا","أسمرة","أفريقيا"],["ee","إستونيا","تالين","أوروبا"],["sz","إسواتيني","مبابان","أفريقيا"],["et","إثيوبيا","أديس أبابا","أفريقيا"],["fj","فيجي","سوفا","أوقيانوسيا"],
-["fi","فنلندا","هلسنكي","أوروبا"],["ga","الغابون","ليبرفيل","أفريقيا"],["gm","غامبيا","بانجول","أفريقيا"],["ge","جورجيا","تبليسي","آسيا"],["gh","غانا","أكرا","أفريقيا"],
-["gr","اليونان","أثينا","أوروبا"],["gd","غرينادا","سانت جورجز","أمريكا الشمالية"],["gt","غواتيمالا","غواتيمالا","أمريكا الشمالية"],["gn","غينيا","كوناكري","أفريقيا"],["gw","غينيا بيساو","بيساو","أفريقيا"],
-["gy","غيانا","جورج تاون","أمريكا الجنوبية"],["ht","هايتي","بورت أو برنس","أمريكا الشمالية"],["hn","هندوراس","تيغوسيغالبا","أمريكا الشمالية"],["hu","المجر","بودابست","أوروبا"],["is","آيسلندا","ريكيافيك","أوروبا"],
-["id","إندونيسيا","جاكرتا","آسيا"],["ir","إيران","طهران","آسيا"],["ie","أيرلندا","دبلن","أوروبا"],["il","إسرائيل","القدس","آسيا"],["ci","ساحل العاج","ياموسوكرو","أفريقيا"],
-["jm","جامايكا","كينغستون","أمريكا الشمالية"],["kz","كازاخستان","أستانا","آسيا"],["ke","كينيا","نيروبي","أفريقيا"],["ki","كيريباتي","تاراوا","أوقيانوسيا"],["kp","كوريا الشمالية","بيونغ يانغ","آسيا"],
-["kr","كوريا الجنوبية","سيول","آسيا"],["xk","كوسوفو","بريشتينا","أوروبا"],["kg","قيرغيزستان","بيشكيك","آسيا"],["la","لاوس","فيينتيان","آسيا"],["lv","لاتفيا","ريغا","أوروبا"],
-["ls","ليسوتو","ماسيرو","أفريقيا"],["lr","ليبيريا","مونروفيا","أفريقيا"],["li","ليختنشتاين","فادوتس","أوروبا"],["lt","ليتوانيا","فيلنيوس","أوروبا"],["lu","لوكسمبورغ","لوكسمبورغ","أوروبا"],
-["mg","مدغشقر","أنتاناناريفو","أفريقيا"],["mw","ملاوي","ليلونغوي","أفريقيا"],["my","ماليزيا","كوالالمبور","آسيا"],["mv","المالديف","ماليه","آسيا"],["ml","مالي","باماكو","أفريقيا"],
-["mt","مالطا","فاليتا","أوروبا"],["mh","جزر مارشال","ماجورو","أوقيانوسيا"],["mr","موريتانيا","نواكشوط","أفريقيا"],["mu","موريشيوس","بورت لويس","أفريقيا"],["mx","المكسيك","مكسيكو سيتي","أمريكا الشمالية"],
-["fm","ميكرونيزيا","باليكير","أوقيانوسيا"],["md","مولدوفا","كيشيناو","أوروبا"],["mc","موناكو","موناكو","أوروبا"],["mn","منغوليا","أولان باتور","آسيا"],["me","الجبل الأسود","بودغوريتسا","أوروبا"],
-["mz","موزمبيق","مابوتو","أفريقيا"],["mm","ميانمار","نايبيداو","آسيا"],["na","ناميبيا","ويندهوك","أفريقيا"],["nr","ناورو","يارين","أوقيانوسيا"],["np","نيبال","كاتماندو","آسيا"],
-["nl","هولندا","أمستردام","أوروبا"],["nz","نيوزيلندا","ويلينغتون","أوقيانوسيا"],["ni","نيكاراغوا","ماناغوا","أمريكا الشمالية"],["ne","النيجر","نيامي","أفريقيا"],["mk","مقدونيا الشمالية","سكوبيه","أوروبا"],
-["no","النرويج","أوسلو","أوروبا"],["pk","باكستان","إسلام آباد","آسيا"],["pw","بالاو","نغيرولمود","أوقيانوسيا"],["pa","بنما","بنما","أمريكا الشمالية"],["pg","بابوا غينيا الجديدة","بورت مورسبي","أوقيانوسيا"],
-["py","باراغواي","أسونسيون","أمريكا الجنوبية"],["pe","بيرو","ليما","أمريكا الجنوبية"],["ph","الفلبين","مانيلا","آسيا"],["pl","بولندا","وارسو","أوروبا"],["pt","البرتغال","لشبونة","أوروبا"],
-["ro","رومانيا","بوخارست","أوروبا"],["rw","رواندا","كيغالي","أفريقيا"],["kn","سانت كيتس ونيفيس","باستير","أمريكا الشمالية"],["lc","سانت لوسيا","كاستريس","أمريكا الشمالية"],["vc","سانت فنسنت والغرينادين","كينغستاون","أمريكا الشمالية"],
-["ws","ساموا","أبيا","أوقيانوسيا"],["sm","سان مارينو","سان مارينو","أوروبا"],["st","ساو تومي وبرينسيب","ساو تومي","أفريقيا"],["sn","السنغال","داكار","أفريقيا"],["rs","صربيا","بلغراد","أوروبا"],
-["sc","سيشل","فيكتوريا","أفريقيا"],["sl","سيراليون","فريتاون","أفريقيا"],["sg","سنغافورة","سنغافورة","آسيا"],["sk","سلوفاكيا","براتيسلافا","أوروبا"],["si","سلوفينيا","ليوبليانا","أوروبا"],
-["sb","جزر سليمان","هونيارا","أوقيانوسيا"],["so","الصومال","مقديشو","أفريقيا"],["ss","جنوب السودان","جوبا","أفريقيا"],["lk","سريلانكا","سري جاياواردنابورا كوتي","آسيا"],["sr","سورينام","باراماريبو","أمريكا الجنوبية"],
-["se","السويد","ستوكهولم","أوروبا"],["ch","سويسرا","برن","أوروبا"],["tw","تايوان","تايبيه","آسيا"],["tj","طاجيكستان","دوشنبه","آسيا"],["tz","تنزانيا","دودوما","أفريقيا"],
-["th","تايلاند","بانكوك","آسيا"],["tl","تيمور الشرقية","ديلي","آسيا"],["tg","توغو","لومي","أفريقيا"],["to","تونغا","نوكو ألوفا","أوقيانوسيا"],["tt","ترينيداد وتوباغو","بورت أوف سبين","أمريكا الشمالية"],
-["tm","تركمانستان","عشق آباد","آسيا"],["tv","توفالو","فونافوتي","أوقيانوسيا"],["ug","أوغندا","كمبالا","أفريقيا"],["ua","أوكرانيا","كييف","أوروبا"],["uy","أوروغواي","مونتيفيديو","أمريكا الجنوبية"],
-["uz","أوزبكستان","طشقند","آسيا"],["vu","فانواتو","بورت فيلا","أوقيانوسيا"],["va","الفاتيكان","مدينة الفاتيكان","أوروبا"],["ve","فنزويلا","كاراكاس","أمريكا الجنوبية"],["vn","فيتنام","هانوي","آسيا"],
-["zm","زامبيا","لوساكا","أفريقيا"],["zw","زيمبابوي","هراري","أفريقيا"],["pr","بورتوريكو","سان خوان","أمريكا الشمالية"],["gl","غرينلاند","نوك","أمريكا الشمالية"],["fo","جزر فارو","تورشافن","أوروبا"],
-["hk","هونغ كونغ","هونغ كونغ","آسيا"],["mo","ماكاو","ماكاو","آسيا"],["gu","غوام","هاجاتنيا","أوقيانوسيا"],["nc","كاليدونيا الجديدة","نوميا","أوقيانوسيا"],["pf","بولينيزيا الفرنسية","بابيتي","أوقيانوسيا"],
-["aw","أروبا","أورانيستاد","أمريكا الشمالية"],["cw","كوراساو","فيلمستاد","أمريكا الشمالية"],["ky","جزر كايمان","جورج تاون","أمريكا الشمالية"],["bm","برمودا","هاميلتون","أمريكا الشمالية"],["gi","جبل طارق","جبل طارق","أوروبا"],
-["im","جزيرة مان","دوغلاس","أوروبا"],["je","جيرزي","سانت هيلير","أوروبا"],["gg","غيرنزي","سانت بيتر بورت","أوروبا"],["fo","جزر فارو","تورشافن","أوروبا"],["ax","جزر آلاند","ماريهامن","أوروبا"],
-["as","ساموا الأمريكية","باغو باغو","أوقيانوسيا"],["mp","جزر ماريانا الشمالية","سايبان","أوقيانوسيا"],["vi","جزر العذراء الأمريكية","شارلوت أمالي","أمريكا الشمالية"],["vg","جزر العذراء البريطانية","رود تاون","أمريكا الشمالية"],["fk","جزر فوكلاند","ستانلي","أمريكا الجنوبية"]
-];
-
-// نستخدم 200 رمز علم فريد فقط.
-const UNIQUE_DATA = DATA.filter((item,index,arr)=>arr.findIndex(x=>x[0]===item[0])===index).slice(0,200);
-
-const CONTINENTS = ["آسيا","أفريقيا","أوروبا","أمريكا الشمالية","أمريكا الجنوبية","أوقيانوسيا"];
-const DIFFS = {easy:{name:"سهل",t:15},medium:{name:"متوسط",t:10},hard:{name:"صعب",t:5}};
-const SHIELDS = [
-{n:"مبتدئ",req:5,i:"🥉"},{n:"متقدم",req:12,i:"🥈"},{n:"خبير",req:20,i:"🥇"},
-{n:"أسطورة",req:25,i:"🏆"},{n:"ماستر",req:30,i:"👑"},{n:"ملك",req:35,i:"💎"}
-];
-const K = {bestFlags:"v14_best",bestCap:"v15_best_cap",bestCont:"v15_best_cont",errors:"v14_errors",room:"v14_room",name:"v14_name",lb:"v14_lb",diff:"v15_diff"};
-
-let state = {mode:"flags",diff:safeGet(K.diff,"medium"),pool:[],idx:0,score:0,timer:null,stepTimer:null,timeLeft:10,locked:false,ans:""};
-
-function clearTimers(){
-if(state.timer){clearInterval(state.timer);state.timer=null;}
-if(state.stepTimer){clearTimeout(state.stepTimer);state.stepTimer=null;}
-}
-function shuffle(arr){
-const a=arr.slice();
-for(let i=a.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[a[i],a[j]]=[a[j],a[i]];
-}
-return a;
-}
-
-function showPage(p){
-clearTimers();
-["home","play","friends","errors","settings"].forEach(x=>{
-document.getElementById("page-"+x).classList.toggle("hidden",x!==p);
-});
-document.querySelectorAll(".nav button").forEach(b=>{
-b.className=(b.dataset.page===p)?"btn":"btn sec";
-});
-if(p==="home")loadHome();
-if(p==="errors")renderErrors();
-if(p==="friends")loadFriends();
-}
-
-function setDiff(d){
-state.diff=DIFFS[d]?d:"medium";
-safeSet(K.diff,state.diff);
-document.querySelectorAll("[data-diff]").forEach(b=>{
-b.className=(b.dataset.diff===state.diff)?"btn":"btn sec";
-});
-document.getElementById("homeDiffBadge").textContent=`${DIFFS[state.diff].name} (${DIFFS[state.diff].t}ث)`;
-}
-
-function loadHome(){
-setDiff(state.diff);
-const bf=+safeGet(K.bestFlags,0)||0;
-document.getElementById("bestFlags").textContent=bf;
-document.getElementById("bestCapitals").textContent=+safeGet(K.bestCap,0)||0;
-document.getElementById("bestContinents").textContent=+safeGet(K.bestCont,0)||0;
-document.getElementById("shieldsBox").innerHTML=SHIELDS.map(s=>
-`<div class="badge ${bf>=s.req?'on':''}"><div>${s.i}</div><b>${s.n}</b><div>${s.req}+</div></div>`
-).join("");
-}
-
-function startMode(m){
-clearTimers();
-const errs=safeJSON(K.errors,[]);
-if(m==="errors"){
-state.pool=shuffle(UNIQUE_DATA.filter(d=>errs.includes(d[0])));
-if(!state.pool.length){
-document.getElementById("feedback").textContent="لا توجد أخطاء بعد.";
-showPage("errors");
-return;
-}
-}else{
-state.pool=shuffle(UNIQUE_DATA);
-}
-state.mode=m;
-state.idx=0;
-state.score=0;
-const labels={flags:"🏳️ تحدي 200 علم",capitals:"🏛️ العواصم",continents:"🌍 القارات",errors:"🔁 الأخطاء"};
-document.getElementById("modeLabel").textContent=labels[m]||"لعب";
-showPage("play");
-nextQ();
-}
-
-function nextQ(){
-clearTimers();
-state.locked=false;
-
-if(state.idx>=state.pool.length){
-const key=state.mode==="capitals"?K.bestCap:state.mode==="continents"?K.bestCont:K.bestFlags;
-if(state.score>(+safeGet(key,0)||0))safeSet(key,state.score);
-document.getElementById("qText").textContent=`انتهت الجولة! نتيجتك: ${state.score} / ${state.pool.length}`;
-document.getElementById("optionsBox").innerHTML="";
-document.getElementById("scoreBadge").textContent=`✅ ${state.score} | ${state.pool.length}/${state.pool.length}`;
-document.getElementById("progressBar").style.width="100%";
-document.getElementById("timerBadge").textContent="انتهت الجولة";
-return;
-}
-
-const cur=state.pool[state.idx];
-document.getElementById("scoreBadge").textContent=`✅ ${state.score} | ${state.idx}/${state.pool.length}`;
-document.getElementById("progressBar").style.width=Math.round((state.idx/state.pool.length)*100)+"%";
-document.getElementById("feedback").textContent="";
-
-const img=document.createElement("img");
-img.className="flag-img";
-img.alt=cur[1];
-img.onerror=function(){this.style.display="none";};
-img.src=`https://flagcdn.com/w320/${cur[0]}.png`;
-
-const flagArea=document.getElementById("flagArea");
-flagArea.innerHTML="";
-flagArea.appendChild(img);
-
-let opts=[];
-
-if(state.mode==="flags"||state.mode==="errors"){
-document.getElementById("qText").textContent="ما اسم هذه الدولة أو الإقليم؟";
-state.ans=cur[1];
-opts=shuffle([state.ans,...shuffle(UNIQUE_DATA.filter(x=>x[1]!==state.ans)).slice(0,3).map(x=>x[1])]);
-}else if(state.mode==="capitals"){
-document.getElementById("qText").textContent=`ما عاصمة ${cur[1]}؟`;
-state.ans=cur[2];
-opts=shuffle([state.ans,...shuffle(UNIQUE_DATA.filter(x=>x[2]!==state.ans)).slice(0,3).map(x=>x[2])]);
-}else{
-document.getElementById("qText").textContent="إلى أي قارة ينتمي هذا العلم؟";
-state.ans=cur[3];
-opts=shuffle([state.ans,...shuffle(CONTINENTS.filter(x=>x!==state.ans)).slice(0,3)]);
-}
-
-const box=document.getElementById("optionsBox");
-box.innerHTML="";
-
-opts.forEach(o=>{
-const b=document.createElement("button");
-b.className="opt";
-b.textContent=o;
-b.onclick=()=>{
-if(state.locked)return;
-state.locked=true;
-clearTimers();
-const errs=new Set(safeJSON(K.errors,[]));
-
-if(o===state.ans){
-b.classList.add("correct");
-state.score++;
-document.getElementById("feedback").textContent="صحيح 🎉";
-if(state.mode==="errors"){
-errs.delete(cur[0]);
-safeSet(K.errors,JSON.stringify([...errs]));
-}
-}else{
-b.classList.add("wrong");
-errs.add(cur[0]);
-safeSet(K.errors,JSON.stringify([...errs]));
-document.getElementById("feedback").textContent="الإجابة: "+state.ans;
-}
-state.stepTimer=setTimeout(()=>{state.idx++;nextQ();},650);
-};
-box.appendChild(b);
-});
-
-state.timeLeft=DIFFS[state.diff].t;
-document.getElementById("timerBadge").textContent="⏱️ "+state.timeLeft;
-
-state.timer=setInterval(()=>{
-state.timeLeft--;
-document.getElementById("timerBadge").textContent="⏱️ "+state.timeLeft;
-if(state.timeLeft<=0){
-clearTimers();
-if(!state.locked){
-state.locked=true;
-const errs=new Set(safeJSON(K.errors,[]));
-errs.add(cur[0]);
-safeSet(K.errors,JSON.stringify([...errs]));
-document.getElementById("feedback").textContent="انتهى الوقت! الإجابة: "+state.ans;
-state.stepTimer=setTimeout(()=>{state.idx++;nextQ();},800);
-}
-}
-},1000);
-}
-
-function renderErrors(){
-const errs=safeJSON(K.errors,[]);
-document.getElementById("errCount").textContent=errs.length;
-document.getElementById("errorsList").innerHTML=errs.length
-?errs.map(c=>{
-const d=UNIQUE_DATA.find(x=>x[0]===c);
-return d?`<span class="pill" style="margin:3px">${d[1]}</span>`:"";
-}).join("")
-:`<span class="muted">لا توجد أخطاء.</span>`;
-}
-
-function loadFriends(){
-document.getElementById("playerName").value=safeGet(K.name,"أبو حازم");
-document.getElementById("roomCode").value=safeGet(K.room,"FLAG-200");
-const lb=safeJSON(K.lb,[]).sort((a,b)=>b.s-a.s);
-document.getElementById("lbList").innerHTML=lb.length
-?lb.map((r,i)=>`<div class="lb-item"><span>#${i+1} ${r.n}</span><span class="pill">${r.s}</span></div>`).join("")
-:`<span class="muted">لا توجد نتائج.</span>`;
-}
-
-document.getElementById("startBtn").onclick=()=>{
-document.getElementById("splash").classList.add("hidden");
-document.getElementById("app").classList.remove("hidden");
-showPage("home");
-};
-
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>setDiff(b.dataset.diff));
-document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>startMode(b.dataset.mode));
-
-document.getElementById("saveRoomBtn").onclick=()=>{
-safeSet(K.name,document.getElementById("playerName").value.trim()||"أبو حازم");
-safeSet(K.room,document.getElementById("roomCode").value.trim()||"FLAG-200");
-loadFriends();
-};
-
-document.getElementById("shareBtn").onclick=()=>{
-const txt=`${safeGet(K.name,"أبو حازم")}|${+safeGet(K.bestFlags,0)||0}`;
-document.getElementById("sharePreview").textContent="الكود: "+txt;
-try{navigator.clipboard&&navigator.clipboard.writeText(txt);}catch(e){}
-};
-
-document.getElementById("importBtn").onclick=()=>{
-const lb=safeJSON(K.lb,[]);
-document.getElementById("importText").value.split(/\n+/).forEach(line=>{
-const [n,s]=line.split("|");
-if(n&&!isNaN(+s))lb.push({n:n.trim(),s:+s});
-});
-safeSet(K.lb,JSON.stringify(lb));
-document.getElementById("importText").value="";
-loadFriends();
-};
-
-document.getElementById("clearLbBtn").onclick=()=>{
-safeSet(K.lb,"[]");
-loadFriends();
-};
-
-document.getElementById("clearErrBtn").onclick=()=>{
-safeSet(K.errors,"[]");
-renderErrors();
-};
-
-document.getElementById("resetBtn").onclick=()=>{
-Object.values(K).forEach(k=>{
-try{localStorage.removeItem(k);}catch(e){}
-});
-loadHome();
-loadFriends();
-renderErrors();
-};
-
-})();
-</script>
-</body>
-</html>
+var RAW_DATA=`
+sy|سوريا|دمشق|آسيا
+eg|مصر|القاهرة|أفريقيا
+sa|السعودية|الرياض|آسيا
+ae|الإمارات|أبوظبي|آسيا
+jo|الأردن|عمّان|آسيا
+iq|العراق|بغداد|آسيا
+lb|لبنان|بيروت|آسيا
+ps|فلسطين|القدس|آسيا
+kw|الكويت|الكويت|آسيا
+qa|قطر|الدوحة|آسيا
+bh|البحرين|المنامة|آسيا
+om|عُمان|مسقط|آسيا
+ye|اليمن|صنعاء|آسيا
+ma|المغرب|الرباط|أفريقيا
+dz|الجزائر|الجزائر|أفريقيا
+tn|تونس|تونس|أفريقيا
+ly|ليبيا|طرابلس|أفريقيا
+sd|السودان|الخرطوم|أفريقيا
+tr|تركيا|أنقرة|آسيا
+fr|فرنسا|باريس|أوروبا
+de|ألمانيا|برلين|أوروبا
+es|إسبانيا|مدريد|أوروبا
+it|إيطاليا|روما|أوروبا
+gb|بريطانيا|لندن|أوروبا
+us|أمريكا|واشنطن|أمريكا الشمالية
+ca|كندا|أوتاوا|أمريكا الشمالية
+br|البرازيل|برازيليا|أمريكا الجنوبية
+ar|الأرجنتين|بوينس آيرس|أمريكا الجنوبية
+jp|اليابان|طوكيو|آسيا
+cn|الصين|بكين|آسيا
+in|الهند|نيودلهي|آسيا
+au|أستراليا|كانبرا|أوقيانوسيا
+za|جنوب أفريقيا|بريتوريا|أفريقيا
+ng|نيجيريا|أبوجا|أفريقيا
+ru|روسيا|موسكو|أوروبا
+af|أفغانستان|كابل|آسيا
+al|ألبانيا|تيرانا|أوروبا
+ad|أندورا|أندورا لا فيلا|أوروبا
+ao|أنغولا|لواندا|أفريقيا
+ag|أنتيغوا وباربودا|سانت جونز|أمريكا الشمالية
+am|أرمينيا|يريفان|آسيا
+at|النمسا|فيينا|أوروبا
+az|أذربيجان|باكو|آسيا
+bs|جزر البهاما|ناسو|أمريكا الشمالية
+bd|بنغلاديش|دكا|آسيا
+bb|باربادوس|بريدجتاون|أمريكا الشمالية
+by|بيلاروس|مينسك|أوروبا
+be|بلجيكا|بروكسل|أوروبا
+bz|بليز|بلموبان|أمريكا الشمالية
+bj|بنين|بورتو نوفو|أفريقيا
+bt|بوتان|تيمفو|آسيا
+bo|بوليفيا|سوكري|أمريكا الجنوبية
+ba|البوسنة والهرسك|سراييفو|أوروبا
+bw|بوتسوانا|غابورون|أفريقيا
+bn|بروناي|بندر سري بكاوان|آسيا
+bg|بلغاريا|صوفيا|أوروبا
+bf|بوركينا فاسو|واغادوغو|أفريقيا
+bi|بوروندي|غيتيغا|أفريقيا
+kh|كمبوديا|بنوم بنه|آسيا
+cm|الكاميرون|ياوندي|أفريقيا
+cv|الرأس الأخضر|برايا|أفريقيا
+cf|جمهورية أفريقيا الوسطى|بانغي|أفريقيا
+td|تشاد|نجامينا|أفريقيا
+cl|تشيلي|سانتياغو|أمريكا الجنوبية
+co|كولومبيا|بوغوتا|أمريكا الجنوبية
+km|جزر القمر|موروني|أفريقيا
+cg|جمهورية الكونغو|برازافيل|أفريقيا
+cd|جمهورية الكونغو الديمقراطية|كينشاسا|أفريقيا
+cr|كوستاريكا|سان خوسيه|أمريكا الشمالية
+hr|كرواتيا|زغرب|أوروبا
+cu|كوبا|هافانا|أمريكا الشمالية
+cy|قبرص|نيقوسيا|آسيا
+cz|التشيك|براغ|أوروبا
+dk|الدنمارك|كوبنهاغن|أوروبا
+dj|جيبوتي|جيبوتي|أفريقيا
+dm|دومينيكا|روسو|أمريكا الشمالية
+do|جمهورية الدومينيكان|سانتو دومينغو|أمريكا الشمالية
+ec|الإكوادور|كيتو|أمريكا الجنوبية
+sv|السلفادور|سان سلفادور|أمريكا الشمالية
+gq|غينيا الاستوائية|مالابو|أفريقيا
+er|إريتريا|أسمرة|أفريقيا
+ee|إستونيا|تالين|أوروبا
+sz|إسواتيني|مبابان|أفريقيا
+et|إثيوبيا|أديس أبابا|أفريقيا
+fj|فيجي|سوفا|أوقيانوسيا
+fi|فنلندا|هلسنكي|أوروبا
+ga|الغابون|ليبرفيل|أفريقيا
+gm|غامبيا|بانجول|أفريقيا
+ge|جورجيا|تبليسي|آسيا
+gh|غانا|أكرا|أفريقيا
+gr|اليونان|أثينا|أوروبا
+gd|غرينادا|سانت جورجز|أمريكا الشمالية
+gt|غواتيمالا|غواتيمالا|أمريكا الشمالية
+gn|غينيا|كوناكري|أفريقيا
+gw|غينيا بيساو|بيساو|أفريقيا
+gy|غيانا|جورج تاون|أمريكا الجنوبية
+ht|هايتي|بورت أو برنس|أمريكا الشمالية
+hn|هندوراس|تيغوسيغالبا|أمريكا الشمالية
+hu|المجر|بودابست|أوروبا
+is|آيسلندا|ريكيافيك|أوروبا
+id|إندونيسيا|جاكرتا|آسيا
+ir|إيران|طهران|آسيا
+ie|أيرلندا|دبلن|أوروبا
+il|إسرائيل|القدس|آسيا
+ci|ساحل العاج|ياموسوكرو|أفريقيا
+jm|جامايكا|كينغستون|أمريكا الشمالية
+kz|كازاخستان|أستانا|آسيا
+ke|كينيا|نيروبي|أفريقيا
+ki|كيريباتي|تاراوا|أوقيانوسيا
+kp|كوريا الشمالية|بيونغ يانغ|آسيا
+kr|كوريا الجنوبية|سيول|آسيا
+xk|كوسوفو|بريشتينا|أوروبا
+kg|قيرغيزستان|بيشكيك|آسيا
+la|لاوس|فيينتيان|آسيا
+lv|لاتفيا|ريغا|أوروبا
+ls|ليسوتو|ماسيرو|أفريقيا
+lr|ليبيريا|مونروفيا|أفريقيا
+li|ليختنشتاين|فادوتس|أوروبا
+lt|ليتوانيا|فيلنيوس|أوروبا
+lu|لوكسمبورغ|لوكسمبورغ|أوروبا
+mg|مدغشقر|أنتاناناريفو|أفريقيا
+mw|ملاوي|ليلونغوي|أفريقيا
+my|ماليزيا|كوالالمبور|آسيا
+mv|المالديف|ماليه|آسيا
+ml|مالي|باماكو|أفريقيا
+mt|مالطا|فاليتا|أوروبا
+mh|جزر مارشال|ماجورو|أوقيانوسيا
+mr|موريتانيا|نواكشوط|أفريقيا
+mu|موريشيوس|بورت لويس|أفريقيا
+mx|المكسيك|مكسيكو سيتي|أمريكا الشمالية
+fm|ميكرونيزيا|باليكير|أوقيانوسيا
+md|مولدوفا|كيشيناو|أوروبا
+mc|موناكو|موناكو|أوروبا
+mn|منغوليا|أولان باتور|آسيا
+me|الجبل الأسود|بودغوريتسا|أوروبا
+mz|موزمبيق|مابوتو|أفريقيا
+mm|ميانمار|نايبيداو|آسيا
+na|ناميبيا|ويندهوك|أفريقيا
+nr|ناورو|يارين|أوقيانوسيا
+np|نيبال|كاتماندو|آسيا
+nl|هولندا|أمستردام|أوروبا
+nz|نيوزيلندا|ويلينغتون|أوقيانوسيا
+ni|نيكاراغوا|ماناغوا|أمريكا الشمالية
+ne|النيجر|نيامي|أفريقيا
+mk|مقدونيا الشمالية|سكوبيه|أوروبا
+no|النرويج|أوسلو|أوروبا
+pk|باكستان|إسلام آباد|آسيا
+pw|بالاو|نغيرولمود|أوقيانوسيا
+pa|بنما|بنما|أمريكا الشمالية
+pg|بابوا غينيا الجديدة|بورت مورسبي|أوقيانوسيا
+py|باراغواي|أسونسيون|أمريكا الجنوبية
+pe|بيرو|ليما|أمريكا الجنوبية
+ph|الفلبين|مانيلا|آسيا
+pl|بولندا|وارسو|أوروبا
+pt|البرتغال|لشبونة|أوروبا
+ro|رومانيا|بوخارست|أوروبا
+rw|رواندا|كيغالي|أفريقيا
+kn|سانت كيتس ونيفيس|باستير|أمريكا الشمالية
+lc|سانت لوسيا|كاستريس|أمريكا الشمالية
+vc|سانت فنسنت والغرينادين|كينغستاون|أمريكا الشمالية
+ws|ساموا|أبيا|أوقيانوسيا
+sm|سان مارينو|سان مارينو|أوروبا
+st|ساو تومي وبرينسيب|ساو تومي|أفريقيا
+sn|السنغال|داكار|أفريقيا
+rs|صربيا|بلغراد|أوروبا
+sc|سيشل|فيكتوريا|أفريقيا
+sl|سيراليون|فريتاون|أفريقيا
+sg|سنغافورة|سنغافورة|آسيا
+sk|سلوفاكيا|براتيسلافا|أوروبا
+si|سلوفينيا|ليوبليانا|أوروبا
+sb|جزر سليمان|هونيارا|أوقيانوسيا
+so|الصومال|مقديشو|أفريقيا
+ss|جنوب السودان|جوبا|أفريقيا
+lk|سريلانكا|سري جاياواردنابورا كوتي|آسيا
+sr|سورينام|باراماريبو|أمريكا الجنوبية
+se|السويد|ستوكهولم|أوروبا
+ch|سويسرا|بر
